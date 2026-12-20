@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /src/
+Disallow: /tools/
+
+Sitemap: https://rocky-website.github.io/shiwam-portfolio/sitemap.xml

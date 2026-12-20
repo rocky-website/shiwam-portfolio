@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-mode="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Shiwam Singh</title>
+<meta name="description" content="Background, education and research positions of Shiwam Singh, PhD researcher in atmospheric science at IIT Roorkee.">
+<meta name="author" content="Shiwam Singh">
+<meta name="theme-color" content="#F4F7F9">
+<link rel="canonical" href="https://rocky-website.github.io/shiwam-portfolio/about.html">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="About Shiwam Singh">
+<meta property="og:description" content="Background, education and research positions of Shiwam Singh, PhD researcher in atmospheric science at IIT Roorkee.">
+<meta property="og:url" content="https://rocky-website.github.io/shiwam-portfolio/about.html">
+<meta property="og:image" content="https://rocky-website.github.io/shiwam-portfolio/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script>
+/* Set day or night before first paint so the page never flashes the wrong palette,
+   and switch on the reveal styles (with a safety net if scripts fail). */
+(function(){var r=document.documentElement;r.classList.add('js');setTimeout(function(){r.classList.add('reveal-all')},3000);
+/* Sunrise and sunset in IST for the Central Himalaya (30.3 N, 78.4 E), recomputed for each day.
+   The site is in day mode between them unless the visitor flipped the switch during this visit. */
+function sun(){var d=new Date(Date.now()+198e5),n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),k=Math.PI/180,
+dec=23.44*Math.sin(2*Math.PI*(284+n)/365)*k,B=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),
+c=(Math.sin(-.833*k)-Math.sin(30.3*k)*Math.sin(dec))/(Math.cos(30.3*k)*Math.cos(dec)),H=Math.acos(Math.max(-1,Math.min(1,c)))/k/15,
+noon=12+(82.5-78.4)/15-eot/60;return{sr:noon-H,ss:noon+H}}
+function ist(){var d=new Date();return(d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600+5.5)%24}
+function clockMode(){var s=sun(),h=ist();return h>=s.sr&&h<s.ss?'day':'night'}
+window.siteSun={sun:sun,ist:ist,mode:clockMode};
+var m=null;try{localStorage.removeItem('ss-mode');m=sessionStorage.getItem('ss-mode')}catch(e){}
+if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
+</script>
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=4a2ad45c">
+<link rel="stylesheet" href="assets/css/alpine.css?v=4a2ad45c">
+<script defer src="assets/js/alpine.js?v=4a2ad45c"></script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Shiwam Singh","jobTitle":"PhD researcher, atmospheric science","affiliation":{"@type":"Organization","name":"Indian Institute of Technology Roorkee","department":"Centre of Excellence in Disaster Mitigation and Management"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Hyderabad"}],"knowsAbout":["Boundary layer meteorology","Surface layer parameterization","Monin-Obukhov similarity theory","Eddy covariance","WRF model","Numerical weather prediction","Mountain meteorology"],"url":"https://rocky-website.github.io/shiwam-portfolio/","image":"https://rocky-website.github.io/shiwam-portfolio/assets/img/home-portrait.jpg","sameAs":["https://scholar.google.co.in/citations?user=D6hiOkkAAAAJ&hl=en","https://www.researchgate.net/profile/Shiwam-Singh-2","https://www.linkedin.com/in/shiwam-singh-ab1392219"]}
+</script>
+</head>
+<body class="page-about">
+<noscript><style>.hero-load .hero *{opacity:1!important;transform:none!important}</style></noscript>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="mark" href="./" aria-label="Shiwam Singh, home">
+      <svg class="mark-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 31 L13 17 L19 24 L26 11 L37 31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 35.5 H36" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 3"/></svg>
+      <span class="mark-name">Shiwam Singh</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks and awards</a>
+      <a href="training.html">Training</a>
+      <a href="forecast.html">Forecast</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="find" type="button" data-open-search aria-label="Search the site (Ctrl K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="find-l">Search</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="mode" aria-label="Toggle night theme" type="button" data-mode-toggle aria-pressed="false" title="Switch between the daytime convective boundary layer and the night-time stable boundary layer">
+        <span class="mode-track" aria-hidden="true"><span class="mode-knob"></span></span>
+        <span class="mode-l"><span class="when-day">Day</span><span class="when-night">Night</span></span>
+      </button>
+      <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Main, mobile"><a href="./">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks and awards</a>
+      <a href="training.html">Training</a>
+      <a href="forecast.html">Forecast</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a></nav>
+</div>
+
+<main id="main">
+<section class="ph">
+  <div class="wrap">
+    <figure class="field-print"><img src="assets/img/ridge-terrace.jpg" alt=""><figcaption>In the Himalaya</figcaption></figure>
+    <h1>About</h1>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0;border-top:0">
+  <div class="wrap about-top">
+    <div class="prose">
+      <p>I am a PhD researcher at the Centre of Excellence in Disaster Mitigation and Management, IIT Roorkee, in the Weather and Climate Research Group led by Dr. Piyush Srivastava. My thesis is on how numerical weather prediction models represent the surface and boundary layer over mountains.</p>
+      <p>Most of my days go between two kinds of data. One is high-frequency turbulence measurements from a flux tower in the Central Himalaya. The other is output from the WRF model, which I run at kilometre resolution over Uttarakhand and the wider Northwest Himalaya. I use the tower data to check how well the model computes the exchange of heat and momentum at the ground over steep terrain, and to find out why it goes wrong when it does.</p>
+      <p>I came to atmospheric science from pure mathematics. My master's projects at IIT Hyderabad were on the Riemann-Roch theorem for function fields and on arcs in finite projective spaces. That training helps in modelling. A parameterization scheme is a set of differential equations with closure assumptions, and I prefer to read and check those myself instead of only changing model settings.</p>
+      <p>Alongside the thesis I contribute the atmospheric modelling to group studies of extreme rainfall, landslides and urban heat stress, including the July 2024 Wayanad landslide.</p>
+      <dl class="facts">
+        <dt>Position</dt><dd>PhD researcher, since July 2023</dd>
+        <dt>Group</dt><dd>Weather and Climate Research Group, CoEDMM</dd>
+        <dt>Supervisor</dt><dd>Dr. Piyush Srivastava</dd>
+        <dt>Based in</dt><dd>Roorkee, Uttarakhand, India</dd>
+      </dl>
+    </div>
+    <figure class="portrait">
+      <img src="assets/img/home-portrait.jpg" alt="Shiwam Singh, smiling, in a white shirt with trees behind him" width="960" height="1200">
+    </figure>
+  </div>
+</section>
+
+<figure class="band-photo">
+  <img src="gallery/photos/himalaya-views-2025/02.jpg" alt="Cloud clinging to forested mountain slopes on a clear morning" loading="lazy" decoding="async" width="2000" height="1462">
+  <figcaption>The Central Himalaya, where the measurements I work with are made.<small>Uttarakhand, India</small></figcaption>
+</figure>
+
+<section class="sec" id="education">
+  <div class="wrap">
+    <div class="sec-h ml"><div class="side">2016 to today</div><div><h2>From mathematics to the atmosphere</h2></div></div>
+    <ol class="path" data-path>
+      <li style="--i:0">
+        <svg class="pi" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54h50M14 58V8"/><path d="M14 50C28 48 36 30 56 10"/><path class="f" d="M30 54V40M40 54V29M50 54V17" /></svg>
+        <p class="yr">2016 to 2019</p>
+        <h3>B.Sc., Mathematics</h3>
+        <p class="pl">Kisan P.G. College, Dr. Ram Manohar Lohia Avadh University, Ayodhya</p>
+      </li>
+      <li style="--i:1" id="msc" data-find="Education|M.Sc. Mathematics, IIT Hyderabad|2020 to 2022, master's projects on Riemann-Roch and finite projective spaces">
+        <svg class="pi" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 56 50H8Z"/><circle cx="32" cy="36" r="14"/><path d="M32 8v42M8 50l36-21M56 50 20 29"/><g class="dots"><circle cx="32" cy="8" r="2.6"/><circle cx="8" cy="50" r="2.6"/><circle cx="56" cy="50" r="2.6"/><circle cx="32" cy="50" r="2.6"/><circle cx="20" cy="29" r="2.6"/><circle cx="44" cy="29" r="2.6"/><circle cx="32" cy="36" r="2.6"/></g></svg>
+        <p class="yr">2020 to 2022</p>
+        <h3>M.Sc., Mathematics</h3>
+        <p class="pl">Indian Institute of Technology Hyderabad</p>
+        <p class="d">Projects on the Riemann-Roch theorem for function fields, and on arcs in finite projective spaces with links to maximum distance separable codes.</p>
+      </li>
+      <li style="--i:2" id="jrf" data-find="Experience|Junior Research Fellow, CoEDMM|Improved representation of surface layer parameterizations in WRF">
+        <svg class="pi" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 18 8 32l14 14M42 18l14 14-14 14M37 12 27 52"/></svg>
+        <p class="yr">Nov 2022 to Jul 2023</p>
+        <h3>Junior Research Fellow</h3>
+        <p class="pl">CoEDMM, IIT Roorkee</p>
+        <p class="d">Project on improved representation of surface layer parameterizations in the Weather Research and Forecasting model. It led directly into the doctoral research.</p>
+      </li>
+      <li style="--i:3" class="now" id="phd" data-find="Education|PhD, IIT Roorkee|Disaster Mitigation and Management, CoEDMM, since July 2023">
+        <svg class="pi" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54 22 28l8 10 10-18 20 34Z"/><path d="M40 20V5M35 9h10M36.500 14h7"/></svg>
+        <p class="yr">2023 to present <span class="live" aria-hidden="true"></span></p>
+        <h3>Ph.D., Disaster Mitigation and Management</h3>
+        <p class="pl">Indian Institute of Technology Roorkee</p>
+        <p class="d">Thesis: <i>On improved representation of mountain boundary and surface layer processes in the numerical weather prediction model.</i> Source-level changes to WRF surface layer routines in Fortran, eddy covariance processing, and model evaluation against tower data.</p>
+      </li>
+    </ol>
+    <p class="badges" id="exams" data-find="About|National examinations|Qualified GATE in 2022 and 2023, and JAM in 2019 and 2020"><span class="k">National examinations qualified</span><span>GATE 2022</span><span>GATE 2023</span><span>JAM 2019</span><span>JAM 2020</span></p>
+  </div>
+</section>
+
+<section class="sec tint" id="skills">
+  <div class="wrap">
+    <div class="sec-h ml"><div class="side">Tools and training</div><div><h2>Skills</h2></div></div>
+    <div class="ml"><div class="side"></div>
+      <div class="skills">
+        <div id="sk-models" data-find="Skills|Models|WRF-ARW, WRF-UCM, WRF-Chem, RegCM, WPS"><h3>Models</h3><div class="chips"><span class="chip">WRF-ARW</span><span class="chip">WRF-UCM</span><span class="chip">WRF-Chem</span><span class="chip">RegCM</span><span class="chip">WPS and nested domains</span></div></div>
+        <div id="sk-code" data-find="Skills|Programming|Python, Fortran, MATLAB, R, C++, Linux, LaTeX"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">Fortran</span><span class="chip">MATLAB</span><span class="chip">R</span><span class="chip">C++</span><span class="chip">Linux and HPC</span><span class="chip">LaTeX</span></div></div>
+        <div id="sk-methods" data-find="Skills|Methods|Monin-Obukhov similarity, eddy covariance, PBL scheme evaluation, reanalysis validation"><h3>Methods</h3><div class="chips"><span class="chip">Monin-Obukhov similarity theory</span><span class="chip">Eddy covariance</span><span class="chip">PBL scheme evaluation</span><span class="chip">Reanalysis validation</span><span class="chip">Data assimilation</span><span class="chip">NetCDF workflows</span></div></div>
+        <div><h3>Graphics and GIS</h3><div class="chips"><span class="chip">matplotlib</span><span class="chip">GrADS</span><span class="chip">Ncview</span><span class="chip">ArcGIS</span><span class="chip">ERDAS Imagine</span><span class="chip">OriginPro</span></div></div>
+        <div><h3>Mathematics coursework</h3><p class="muted" style="font-size:.95rem">Real, complex, functional and numerical analysis. Ordinary and partial differential equations. Probability. Linear algebra, groups, rings, fields and modules, algebraic geometry, number theory and algebraic coding theory.</p></div>
+        <div><h3>Disaster management coursework</h3><p class="muted" style="font-size:.95rem">Vulnerability and risk analysis, landslide hazard assessment and mitigation, remote sensing and GIS, geospatial data for disaster mitigation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="pn" aria-label="Next and previous pages">
+  <a href="./"><small>Previous</small><span>Home</span></a>
+  <a href="research.html"><small>Next</small><span>Research</span></a>
+</nav>
+
+</main>
+
+<footer class="foot">
+  <svg class="foot-ridge" data-ridge viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 66 C120 38 200 56 320 32 S520 58 640 26 S860 50 980 28 S1140 48 1200 36 V90 H0Z"/>
+    <path class="near" d="M0 80 C150 58 260 78 400 54 S640 82 780 50 S1020 76 1200 58"/>
+    <path class="mast" d="M780 50 V22 M774 30 H786 M776 38 H784"/>
+  </svg>
+  <p class="foot-mark" aria-hidden="true">Shiwam Singh</p>
+  <div class="foot-in">
+    <div class="foot-a">
+      <p class="foot-name">Shiwam Singh</p>
+      <p>Weather and Climate Research Group, Centre of Excellence in Disaster Mitigation and Management, IIT Roorkee, Uttarakhand 247667, India</p>
+    </div>
+    <div class="foot-b">
+      <a href="mailto:shiwam_s@dm.iitr.ac.in">shiwam_s@dm.iitr.ac.in</a>
+      <a href="https://scholar.google.co.in/citations?user=D6hiOkkAAAAJ&amp;hl=en" rel="noopener" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Shiwam-Singh-2" rel="noopener" target="_blank">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/shiwam-singh-ab1392219" rel="noopener" target="_blank">LinkedIn</a>
+    </div>
+    <div class="foot-c">
+      <p>Roorkee <span data-clock>--:--</span> IST</p>
+      <p>Updated 20 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search the site">
+  <div class="search-box">
+    <input type="search" id="search-q" placeholder="Search papers, talks, methods, pages" autocomplete="off" aria-label="Search">
+    <ol class="search-r" id="search-r" role="listbox"></ol>
+    <p class="search-k"><kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+
+<script src="assets/js/search-index.js?v=4a2ad45c" defer></script>
+<script src="assets/js/site.js?v=4a2ad45c" defer></script>
+
+</body>
+</html>

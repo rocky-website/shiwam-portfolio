@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-mode="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research, Shiwam Singh</title>
+<meta name="description" content="Surface layer parameterization, eddy covariance measurements and WRF modelling over mountainous terrain in the Indian Himalaya.">
+<meta name="author" content="Shiwam Singh">
+<meta name="theme-color" content="#F4F7F9">
+<link rel="canonical" href="https://rocky-website.github.io/shiwam-portfolio/research.html">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Research, Shiwam Singh">
+<meta property="og:description" content="Surface layer parameterization, eddy covariance measurements and WRF modelling over mountainous terrain in the Indian Himalaya.">
+<meta property="og:url" content="https://rocky-website.github.io/shiwam-portfolio/research.html">
+<meta property="og:image" content="https://rocky-website.github.io/shiwam-portfolio/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script>
+/* Set day or night before first paint so the page never flashes the wrong palette,
+   and switch on the reveal styles (with a safety net if scripts fail). */
+(function(){var r=document.documentElement;r.classList.add('js');setTimeout(function(){r.classList.add('reveal-all')},3000);
+/* Sunrise and sunset in IST for the Central Himalaya (30.3 N, 78.4 E), recomputed for each day.
+   The site is in day mode between them unless the visitor flipped the switch during this visit. */
+function sun(){var d=new Date(Date.now()+198e5),n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),k=Math.PI/180,
+dec=23.44*Math.sin(2*Math.PI*(284+n)/365)*k,B=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),
+c=(Math.sin(-.833*k)-Math.sin(30.3*k)*Math.sin(dec))/(Math.cos(30.3*k)*Math.cos(dec)),H=Math.acos(Math.max(-1,Math.min(1,c)))/k/15,
+noon=12+(82.5-78.4)/15-eot/60;return{sr:noon-H,ss:noon+H}}
+function ist(){var d=new Date();return(d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600+5.5)%24}
+function clockMode(){var s=sun(),h=ist();return h>=s.sr&&h<s.ss?'day':'night'}
+window.siteSun={sun:sun,ist:ist,mode:clockMode};
+var m=null;try{localStorage.removeItem('ss-mode');m=sessionStorage.getItem('ss-mode')}catch(e){}
+if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
+</script>
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=4a2ad45c">
+<link rel="stylesheet" href="assets/css/alpine.css?v=4a2ad45c">
+<script defer src="assets/js/alpine.js?v=4a2ad45c"></script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Shiwam Singh","jobTitle":"PhD researcher, atmospheric science","affiliation":{"@type":"Organization","name":"Indian Institute of Technology Roorkee","department":"Centre of Excellence in Disaster Mitigation and Management"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Hyderabad"}],"knowsAbout":["Boundary layer meteorology","Surface layer parameterization","Monin-Obukhov similarity theory","Eddy covariance","WRF model","Numerical weather prediction","Mountain meteorology"],"url":"https://rocky-website.github.io/shiwam-portfolio/","image":"https://rocky-website.github.io/shiwam-portfolio/assets/img/home-portrait.jpg","sameAs":["https://scholar.google.co.in/citations?user=D6hiOkkAAAAJ&hl=en","https://www.researchgate.net/profile/Shiwam-Singh-2","https://www.linkedin.com/in/shiwam-singh-ab1392219"]}
+</script>
+</head>
+<body class="page-research">
+<noscript><style>.hero-load .hero *{opacity:1!important;transform:none!important}</style></noscript>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="mark" href="./" aria-label="Shiwam Singh, home">
+      <svg class="mark-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 31 L13 17 L19 24 L26 11 L37 31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 35.5 H36" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 3"/></svg>
+      <span class="mark-name">Shiwam Singh</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="about.html">About</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks and awards</a>
+      <a href="training.html">Training</a>
+      <a href="forecast.html">Forecast</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="find" type="button" data-open-search aria-label="Search the site (Ctrl K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="find-l">Search</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="mode" aria-label="Toggle night theme" type="button" data-mode-toggle aria-pressed="false" title="Switch between the daytime convective boundary layer and the night-time stable boundary layer">
+        <span class="mode-track" aria-hidden="true"><span class="mode-knob"></span></span>
+        <span class="mode-l"><span class="when-day">Day</span><span class="when-night">Night</span></span>
+      </button>
+      <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Main, mobile"><a href="./">Home</a>
+      <a href="about.html">About</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks and awards</a>
+      <a href="training.html">Training</a>
+      <a href="forecast.html">Forecast</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a></nav>
+</div>
+
+<main id="main">
+<section class="ph">
+  <div class="wrap">
+    <figure class="field-print"><img src="gallery/photos/field-visit-2026-06/01.jpg" alt=""><figcaption>Fieldwork · June 2026</figcaption></figure>
+    <h1>Research</h1>
+    <p>How weather models represent the exchange of heat, moisture and momentum between mountain ground and the air above it, and how to make that representation better.</p>
+  </div>
+</section>
+
+<section class="sec" id="thesis" data-find="Research|PhD thesis|On improved representation of mountain boundary and surface layer processes in the numerical weather prediction model">
+  <div class="wrap ml">
+    <div class="side">PhD thesis, IIT Roorkee</div>
+    <div>
+      <p class="thesis">On improved representation of mountain boundary and surface layer processes in the numerical weather prediction model</p>
+      <div class="prose" style="margin-top:30px">
+        <p>Every weather and climate model has to compute how much heat, water vapour and momentum passes between the ground and the lowest model level. Almost all of them do it with Monin-Obukhov similarity theory, which links those fluxes to the vertical gradients of wind and temperature through a set of empirical stability functions.</p>
+        <p>The theory assumes flat, horizontally uniform ground and fluxes that stay constant with height. None of this is true on a Himalayan slope. Drainage flows, terrain shading and patchy land cover add structure that the functions were never fitted to, and the problem is worst at night, when the air is stably stratified and turbulence becomes weak and intermittent.</p>
+        <p>In my thesis I check how well the standard formulations hold over mountains, and I test alternatives against the same observations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<figure class="band-photo">
+  <img src="gallery/photos/himalaya-views-2025/01.jpg" alt="Low cloud filling the valleys between forested ridges" loading="lazy" decoding="async" width="2000" height="1435">
+  <figcaption>Steep slopes, patchy forest and valleys that fill with cloud. The standard theory was not built for ground like this.<small>Central Himalaya, Uttarakhand</small></figcaption>
+</figure>
+
+<section class="sec tint" id="objectives">
+  <div class="wrap">
+    <div class="sec-h ml"><div class="side">Thesis objectives</div><div><h2>The four parts of the work</h2></div></div>
+    <div class="ml"><div class="side"></div>
+      <ol class="qs">
+        <li id="obj-sites" data-find="Research|Observed surface layer characteristics at four sites|A Himalayan site compared with Ranchi, CASES-99 and Cardington"><div><svg class="qi" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 50h28l12-24 8 12 8-16 12 28h44"/><path class="pin" d="M18 50V37M52 38V25M88 50V37M108 50V37"/><g class="dots"><circle cx="18" cy="34" r="3.2"/><circle cx="52" cy="22" r="3.2"/><circle cx="88" cy="34" r="3.2"/><circle cx="108" cy="34" r="3.2"/></g></svg><h3>What do the observations say?</h3><p>Surface layer characteristics from four contrasting turbulence sites: one in the Central Himalaya, Ranchi on the Chota Nagpur plateau, the CASES-99 campaign in Kansas and Cardington in the UK. Comparing a mountain site with flat ones shows which departures from similarity theory are caused by terrain. <a href="publications.html#scirep2026b">Published in Scientific Reports, 2026</a>.</p></div></li>
+        <li id="obj-wrf" data-find="Research|Stability functions in WRF|Evaluating stable and unstable surface layer functions over mountains"><div><svg class="qi" viewBox="0 0 120 60" aria-hidden="true"><path class="ax" d="M8 54h106M14 58V6"/><path d="M14 42C42 38 72 26 110 8"/><path class="da" d="M14 42C46 40 78 34 110 27"/><path class="th" d="M14 42C48 41 80 39 110 37"/></svg><h3>Which stability functions work in the model?</h3><p>Stable and unstable stability functions implemented in WRF and evaluated over Uttarakhand against tower and station data. The unstable and extreme-weather part is published in Weather and Forecasting; the stable part is in progress.</p></div></li>
+        <li id="obj-new" data-find="Research|New surface layer parameterization|Heat, moisture and momentum fluxes for mountainous terrain from Himalayan eddy covariance data"><div><svg class="qi" viewBox="0 0 120 60" aria-hidden="true"><path class="ax" d="M8 54h106M14 58V6"/><g class="dots"><circle cx="24" cy="46" r="2.4"/><circle cx="34" cy="40" r="2.4"/><circle cx="42" cy="44" r="2.4"/><circle cx="52" cy="33" r="2.4"/><circle cx="62" cy="36" r="2.4"/><circle cx="70" cy="26" r="2.4"/><circle cx="82" cy="24" r="2.4"/><circle cx="92" cy="15" r="2.4"/><circle cx="102" cy="17" r="2.4"/></g><path d="M16 50C44 44 66 28 110 11"/></svg><h3>Can we do better?</h3><p>A surface layer parameterization of heat, moisture and momentum fluxes fitted to eddy covariance data from the Himalaya, together with a roughness length that changes with conditions instead of staying fixed by land-use class.</p></div></li>
+        <li id="obj-future" data-find="Research|Surface layer under future climate|4 km WRF downscaling of CMIP6 for the Northwest Himalaya to 2050"><div><svg class="qi" viewBox="0 0 120 60" aria-hidden="true"><path class="ax" d="M8 54h106"/><path d="M10 46 26 40l14 4 16-10 12 3"/><path class="da" d="M68 37 86 26l10 3 16-15"/><path class="th" d="M68 54V37"/><text x="88" y="50">2050</text></svg><h3>What happens as the climate changes?</h3><p>A 4 km WRF downscaling of CMIP6 projections for the Northwest Himalaya, from a 1985 to 2014 baseline to 2050 under SSP2-4.5 and SSP5-8.5, to see how surface layer variables evolve over the coming decades.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tower" data-find="Research|Turbulence observations in the Himalaya|Eddy covariance measurements at 20 Hz from a mountain flux tower">
+  <div class="wrap">
+    <div class="sec-h ml"><div class="side">Observations</div><div><h2>Turbulence measured in the mountains</h2></div></div>
+    <figure class="sl-fig" data-slfig>
+      <svg viewBox="0 0 1000 380" role="img" aria-label="Diagram of the surface layer at a mountain flux tower: mean wind increasing with height, turbulent eddies, and the direction of the heat flux by day and by night">
+<defs><linearGradient id="slg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></linearGradient></defs>
+<rect class="sky" width="1000" height="380"/>
+<g class="when-day"><circle class="sun" cx="860" cy="70" r="26"/></g><g class="when-night"><path class="moon" d="M872 92a30 30 0 0 1-30-44 30 30 0 1 0 30 44Z"/><g class="stars"><circle cx="700" cy="46" r="1.6"/><circle cx="760" cy="96" r="1.2"/><circle cx="640" cy="80" r="1.3"/><circle cx="930" cy="140" r="1.4"/><circle cx="410" cy="52" r="1.3"/><circle cx="300" cy="88" r="1.1"/></g></g>
+<path class="far" d="M0 300L80 262 150 280 240 236 330 270 420 228 520 262 640 214 740 250 840 210 930 240 1000 222V380H0Z"/>
+<path class="ground" d="M0 322C150 312 300 300 430 300S760 318 1000 290V380H0Z"/>
+<path class="axis" d="M120 312V78"/>
+<g class="when-day prof"><path class="curve" d="M120 310 L170 290 L209 250 L228 210 L240 170 L249 130 L256 90"/><g class="wv" style="--i:0"><path d="M120 290H167"/><path class="hd" d="M170 290l-9 -4.5M170 290l-9 4.5"/></g><g class="wv" style="--i:1"><path d="M120 250H206"/><path class="hd" d="M209 250l-9 -4.5M209 250l-9 4.5"/></g><g class="wv" style="--i:2"><path d="M120 210H225"/><path class="hd" d="M228 210l-9 -4.5M228 210l-9 4.5"/></g><g class="wv" style="--i:3"><path d="M120 170H237"/><path class="hd" d="M240 170l-9 -4.5M240 170l-9 4.5"/></g><g class="wv" style="--i:4"><path d="M120 130H246"/><path class="hd" d="M249 130l-9 -4.5M249 130l-9 4.5"/></g><g class="wv" style="--i:5"><path d="M120 90H253"/><path class="hd" d="M256 90l-9 -4.5M256 90l-9 4.5"/></g></g><g class="when-night prof"><path class="curve" d="M120 310 L140 290 L172 250 L206 210 L238 170 L268 130 L294 90"/><g class="wv" style="--i:0"><path d="M120 290H137"/><path class="hd" d="M140 290l-9 -4.5M140 290l-9 4.5"/></g><g class="wv" style="--i:1"><path d="M120 250H169"/><path class="hd" d="M172 250l-9 -4.5M172 250l-9 4.5"/></g><g class="wv" style="--i:2"><path d="M120 210H203"/><path class="hd" d="M206 210l-9 -4.5M206 210l-9 4.5"/></g><g class="wv" style="--i:3"><path d="M120 170H235"/><path class="hd" d="M238 170l-9 -4.5M238 170l-9 4.5"/></g><g class="wv" style="--i:4"><path d="M120 130H265"/><path class="hd" d="M268 130l-9 -4.5M268 130l-9 4.5"/></g><g class="wv" style="--i:5"><path d="M120 90H291"/><path class="hd" d="M294 90l-9 -4.5M294 90l-9 4.5"/></g></g>
+<g class="when-day eddies"><g transform="translate(300 196)"><g class="eddy" style="--d:9s"><path d="M46 0A46 46 0 1 1 23.0 -39.8"/><path class="hd" d="M23.0 -39.8l-7.9 -4.0M23.0 -39.8l2.0 -8.5"/></g></g><g transform="translate(410 128)"><g class="eddy rev" style="--d:12s"><path d="M30 0A30 30 0 1 1 15.0 -26.0"/><path class="hd" d="M15.0 -26.0l-7.6 -4.0M15.0 -26.0l2.0 -8.5"/></g></g><g transform="translate(700 170)"><g class="eddy" style="--d:15s"><path d="M52 0A52 52 0 1 1 26.0 -45.0"/><path class="hd" d="M26.0 -45.0l-8.0 -4.0M26.0 -45.0l2.0 -8.5"/></g></g><g transform="translate(820 240)"><g class="eddy rev" style="--d:11s"><path d="M30 0A30 30 0 1 1 15.0 -26.0"/><path class="hd" d="M15.0 -26.0l-7.6 -4.0M15.0 -26.0l2.0 -8.5"/></g></g><g transform="translate(660 262)"><g class="eddy rev" style="--d:14s"><path d="M22 0A22 22 0 1 1 11.0 -19.1"/><path class="hd" d="M11.0 -19.1l-7.4 -4.0M11.0 -19.1l2.0 -8.5"/></g></g></g>
+<g class="when-night eddies"><g transform="translate(300 268)"><g class="eddy" style="--d:16s"><path d="M13 0A13 13 0 1 1 6.5 -11.3"/><path class="hd" d="M6.5 -11.3l-7.3 -4.0M6.5 -11.3l2.0 -8.5"/></g></g><g transform="translate(360 246)"><g class="eddy rev" style="--d:18s"><path d="M9 0A9 9 0 1 1 4.5 -7.8"/><path class="hd" d="M4.5 -7.8l-7.2 -4.0M4.5 -7.8l2.0 -8.5"/></g></g><g transform="translate(430 272)"><g class="eddy" style="--d:20s"><path d="M11 0A11 11 0 1 1 5.5 -9.5"/><path class="hd" d="M5.5 -9.5l-7.2 -4.0M5.5 -9.5l2.0 -8.5"/></g></g><g transform="translate(680 270)"><g class="eddy rev" style="--d:22s"><path d="M12 0A12 12 0 1 1 6.0 -10.4"/><path class="hd" d="M6.0 -10.4l-7.2 -4.0M6.0 -10.4l2.0 -8.5"/></g></g><g transform="translate(760 262)"><g class="eddy" style="--d:24s"><path d="M9 0A9 9 0 1 1 4.5 -7.8"/><path class="hd" d="M4.5 -7.8l-7.2 -4.0M4.5 -7.8l2.0 -8.5"/></g></g><g transform="translate(840 264)"><g class="eddy rev" style="--d:26s"><path d="M11 0A11 11 0 1 1 5.5 -9.5"/><path class="hd" d="M5.5 -9.5l-7.2 -4.0M5.5 -9.5l2.0 -8.5"/></g></g></g>
+<g class="when-day flux up"><g class="fx" style="--i:0"><path d="M640 292c-9 -12 9 -22 0 -34s9 -22 0 -34"/><path class="hd" d="M640 224l-6 9M640 224l6.5 8"/></g><g class="fx" style="--i:1"><path d="M720 292c-9 -12 9 -22 0 -34s9 -22 0 -34"/><path class="hd" d="M720 224l-6 9M720 224l6.5 8"/></g><g class="fx" style="--i:2"><path d="M800 292c-9 -12 9 -22 0 -34s9 -22 0 -34"/><path class="hd" d="M800 224l-6 9M800 224l6.5 8"/></g><g class="fx" style="--i:3"><path d="M880 292c-9 -12 9 -22 0 -34s9 -22 0 -34"/><path class="hd" d="M880 224l-6 9M880 224l6.5 8"/></g></g><g class="when-night flux down"><g class="fx dn" style="--i:0"><path d="M640 236v44"/><path class="hd" d="M640 282l-6 -9M640 282l6 -9"/></g><g class="fx dn" style="--i:1"><path d="M720 236v44"/><path class="hd" d="M720 282l-6 -9M720 282l6 -9"/></g><g class="fx dn" style="--i:2"><path d="M800 236v44"/><path class="hd" d="M800 282l-6 -9M800 282l6 -9"/></g><g class="fx dn" style="--i:3"><path d="M880 236v44"/><path class="hd" d="M880 282l-6 -9M880 282l6 -9"/></g></g>
+<g class="tower"><path d="M560 298V104M560 298l-34 6M560 298l34 5M560 150l-40 150M560 150l42 152" /><path class="arm" d="M560 250h-26M560 190h-26M560 130h-26"/>
+<g class="sonic"><path d="M534 250v-9m-6 0h12M534 190v-9m-6 0h12M534 130v-9m-6 0h12"/></g><circle class="lamp" cx="560" cy="100" r="3.5"/></g>
+<g class="lab"><text x="120" y="62" text-anchor="middle">Mean wind</text><text x="574" y="96">Sonic anemometers, 20 Hz</text>
+<text class="when-day" x="420" y="80" text-anchor="middle">Large eddies</text><text class="when-night" x="366" y="222" text-anchor="middle">Small, weak eddies</text>
+<text class="when-day" x="760" y="330" text-anchor="middle">Heat flux upward, w′T′ &gt; 0</text><text class="when-night" x="760" y="330" text-anchor="middle">Heat flux downward, w′T′ &lt; 0</text></g>
+</svg>
+      <figcaption><span class="when-day"><b>Daytime, unstable.</b> The sunlit ground heats the air. Large eddies carry heat upward and mix the wind, so its speed changes little with height.</span><span class="when-night"><b>Night, stable.</b> The ground cools the air above it. Eddies shrink and weaken, heat moves downward, and the wind increases sharply with height.</span> <span class="hint">Use the Day and Night switch at the top of the page to see the other case.</span></figcaption>
+    </figure>
+    <div class="ml"><div class="side"></div>
+    <div class="split">
+      <div class="prose">
+        <p>The theory has to be tested against direct measurements, and those are scarce in the Himalaya. I work with high-frequency turbulence data from a micrometeorological flux tower in the Central Himalaya, developed and maintained by Dr. Piyush Srivastava's group at IIT Roorkee.</p>
+        <p>A three-dimensional sonic anemometer records the wind and temperature 20 times a second, and an open-path gas analyser adds water vapour and carbon dioxide. Slower sensors record the profiles and the radiation budget that the model is compared against.</p>
+        <p>Turning those raw records into fluxes a model can be judged by takes several careful steps, shown alongside.</p>
+      </div>
+      <ol class="chain" aria-label="From raw turbulence records to fluxes">
+        <li><b>Raw records at 20 Hz</b><span>Three wind components, sonic temperature, water vapour and carbon dioxide.</span></li>
+        <li><b>Despiking and quality checks</b><span>Spikes, sensor faults and flagged records are removed.</span></li>
+        <li><b>Coordinate rotation</b><span>The axes are rotated into the mean wind, so the mean vertical velocity is zero.</span></li>
+        <li><b>Eddy covariance</b><span>Covariances such as w′T′ and u′w′ over 30 minute blocks give the heat and momentum fluxes.</span></li>
+        <li><b>Stability sorting</b><span>Each block is classed by ζ = z/L, so stable and unstable hours can be tested separately.</span></li>
+        <li><b>Model evaluation</b><span>Observed and simulated fluxes are compared with correlation, mean bias, MAE, RMSE and the index of agreement.</span></li>
+      </ol>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="explorer" data-find="Tool|Stability function explorer|Interactive plot of Monin-Obukhov stability functions: Businger-Dyer, Beljaars-Holtslag, Cheng-Brutsaert, Grachev SHEBA">
+  <div class="wrap">
+    <div class="sec-h ml"><div class="side">Interactive</div><div><h2>Stability function explorer</h2><p>In similarity theory the dimensionless gradients of wind and temperature, φ<sub>m</sub> and φ<sub>h</sub>, depend only on the stability parameter ζ = z/L. The choice of function changes the computed fluxes, most of all when ζ is large.</p></div></div>
+    <div class="ml"><div class="side muted">Drag the slider, or move the pointer across the plot, to read off values.</div>
+    <div class="lab" data-lab>
+      <div class="lab-top">
+        <div class="seg" role="group" aria-label="Regime">
+          <button type="button" data-regime="stable" aria-pressed="true">Stable, ζ &gt; 0</button>
+          <button type="button" data-regime="unstable" aria-pressed="false">Unstable, ζ &lt; 0</button>
+        </div>
+        <div class="seg" role="group" aria-label="Quantity">
+          <button type="button" data-q="m" aria-pressed="true">Momentum, φ<sub>m</sub></button>
+          <button type="button" data-q="h" aria-pressed="false">Heat, φ<sub>h</sub></button>
+        </div>
+        <label>Range of |ζ| <input type="range" min="0" max="3" step="1" value="1" data-range aria-label="Range of zeta"></label>
+      </div>
+      <div class="lab-body">
+        <div class="lab-plot"><svg data-plot viewBox="0 0 640 380" role="img" aria-label="Plot of the selected stability functions"></svg></div>
+        <div class="lab-side">
+          <p class="muted" style="margin:0">Value at</p>
+          <p class="lab-zeta" data-zeta>ζ = 1.00</p>
+          <input type="range" min="0" max="1000" value="500" data-at aria-label="Value of zeta to read" style="width:100%;accent-color:var(--pine)">
+          <div data-rows style="margin-top:10px"></div>
+          <p class="lab-eq" data-eq></p>
+        </div>
+      </div>
+      <p class="lab-note">Coefficients as published: linear form with β = 5 (Dyer 1974); Businger et al. (1971) with the 0.74 neutral Prandtl factor for heat; Beljaars and Holtslag (1991) with a = 1, b = 2/3, c = 5, d = 0.35; Cheng and Brutsaert (2005) with a = 6.1, b = 2.5 for momentum and 5.3, 1.1 for heat; Grachev et al. (2007) SHEBA forms with a<sub>m</sub> = 5, b<sub>m</sub> = a<sub>m</sub>/6.5, a<sub>h</sub> = b<sub>h</sub> = 5, c<sub>h</sub> = 3. Grachev et al. note their functions apply for bulk Richardson numbers below about 0.2.</p>
+    </div>
+    </div>
+    <div class="ml" style="margin-top:28px"><div class="side">References</div>
+      <ol class="refs">
+        <li>Businger, J.A., Wyngaard, J.C., Izumi, Y. and Bradley, E.F. (1971). Flux-profile relationships in the atmospheric surface layer. <i>Journal of the Atmospheric Sciences</i>, 28, 181–189.</li>
+        <li>Dyer, A.J. (1974). A review of flux-profile relationships. <i>Boundary-Layer Meteorology</i>, 7, 363–372.</li>
+        <li>Beljaars, A.C.M. and Holtslag, A.A.M. (1991). Flux parameterization over land surfaces for atmospheric models. <i>Journal of Applied Meteorology</i>, 30, 327–341.</li>
+        <li>Cheng, Y. and Brutsaert, W. (2005). Flux-profile relationships for wind speed and temperature in the stable atmospheric boundary layer. <i>Boundary-Layer Meteorology</i>, 114, 519–538.</li>
+        <li>Grachev, A.A., Andreas, E.L., Fairall, C.W., Guest, P.S. and Persson, P.O.G. (2007). SHEBA flux-profile relationships in the stable atmospheric boundary layer. <i>Boundary-Layer Meteorology</i>, 124, 315–333.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="modelling" data-find="Research|High-resolution WRF modelling|WRF-ARW, WRF-UCM, WRF-Chem and RegCM over the Himalaya">
+  <div class="wrap">
+    <div class="sec-h ml"><div class="side">Modelling</div><div><h2>Kilometre-scale WRF over the Himalaya</h2></div></div>
+    <div class="ml"><div class="side"></div>
+      <div class="split nest-split">
+      <div class="prose">
+        <p>WRF-ARW is the model I use most, with the urban canopy model and the chemistry module when a problem calls for them, and RegCM for longer regional runs. At kilometre resolution over the Himalaya the results are sensitive to terrain smoothing, land-use classification and the boundary layer scheme, so much of the work is careful sensitivity testing.</p>
+        <p>Rather than only switching namelist options, I edit and recompile the surface layer routines in Fortran to test alternative similarity functions and flux formulations. Model runs are checked against tower fluxes, automatic weather stations and reanalyses such as ERA5-Land and IMDAA, using correlation, mean bias, MAE, RMSE and the index of agreement.</p>
+        <p>The same work supports group studies of high-impact weather: the extreme rainfall behind the July 2024 Wayanad landslide, an impact-based heat stress warning framework for a coastal city, and the effect of land-use change on forecasts over Dehradun.</p>
+      </div>
+      <figure class="nest" data-nest>
+        <svg viewBox="0 0 360 290" role="img" aria-label="Three nested model domains over mountain terrain, each finer than the one around it">
+          <defs>
+            <pattern id="g1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40"/></pattern>
+            <pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20"/></pattern>
+            <pattern id="g3" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8"/></pattern>
+          </defs>
+          <g class="cont"><path d="M-10 70C50 30 120 96 200 58S320 24 372 74"/><path d="M-10 112C60 76 130 138 206 102S320 70 372 118"/><path d="M-10 156C64 122 136 180 212 146S322 116 372 162"/><path d="M-10 202C70 170 140 224 216 192S324 164 372 208"/><path d="M-10 246C74 216 146 266 220 236S326 210 372 252"/></g>
+          <rect class="d d1" x="14" y="14" width="332" height="262" rx="8" fill="url(#g1)"/>
+          <rect class="d d2" x="104" y="66" width="208" height="166" rx="6" fill="url(#g2)"/>
+          <rect class="d d3" x="164" y="108" width="104" height="88" rx="4" fill="url(#g3)"/>
+          <circle class="site" cx="222" cy="154" r="4"/><circle class="ping" cx="222" cy="154" r="4"/>
+          <g class="lab"><text x="26" y="36">Outer domain</text><text x="114" y="86">Nested domain</text><text x="172" y="126">Kilometre scale</text></g>
+        </svg>
+        <figcaption>Nested domains. Each inner grid is finer than the one around it, down to kilometre scale over the mountains.</figcaption>
+      </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="pn" aria-label="Next and previous pages">
+  <a href="about.html"><small>Previous</small><span>About</span></a>
+  <a href="publications.html"><small>Next</small><span>Publications</span></a>
+</nav>
+
+</main>
+
+<footer class="foot">
+  <svg class="foot-ridge" data-ridge viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 66 C120 38 200 56 320 32 S520 58 640 26 S860 50 980 28 S1140 48 1200 36 V90 H0Z"/>
+    <path class="near" d="M0 80 C150 58 260 78 400 54 S640 82 780 50 S1020 76 1200 58"/>
+    <path class="mast" d="M780 50 V22 M774 30 H786 M776 38 H784"/>
+  </svg>
+  <p class="foot-mark" aria-hidden="true">Shiwam Singh</p>
+  <div class="foot-in">
+    <div class="foot-a">
+      <p class="foot-name">Shiwam Singh</p>
+      <p>Weather and Climate Research Group, Centre of Excellence in Disaster Mitigation and Management, IIT Roorkee, Uttarakhand 247667, India</p>
+    </div>
+    <div class="foot-b">
+      <a href="mailto:shiwam_s@dm.iitr.ac.in">shiwam_s@dm.iitr.ac.in</a>
+      <a href="https://scholar.google.co.in/citations?user=D6hiOkkAAAAJ&amp;hl=en" rel="noopener" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Shiwam-Singh-2" rel="noopener" target="_blank">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/shiwam-singh-ab1392219" rel="noopener" target="_blank">LinkedIn</a>
+    </div>
+    <div class="foot-c">
+      <p>Roorkee <span data-clock>--:--</span> IST</p>
+      <p>Updated 20 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search the site">
+  <div class="search-box">
+    <input type="search" id="search-q" placeholder="Search papers, talks, methods, pages" autocomplete="off" aria-label="Search">
+    <ol class="search-r" id="search-r" role="listbox"></ol>
+    <p class="search-k"><kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+
+<script src="assets/js/search-index.js?v=4a2ad45c" defer></script>
+<script src="assets/js/site.js?v=4a2ad45c" defer></script>
+<script src="assets/js/explorer.js?v=4a2ad45c" defer></script>
+</body>
+</html>

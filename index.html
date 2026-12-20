@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-mode="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shiwam Singh, boundary layer meteorology, IIT Roorkee</title>
+<meta name="description" content="Shiwam Singh is a PhD researcher at IIT Roorkee working on surface and boundary layer processes in weather prediction models over the Himalaya.">
+<meta name="author" content="Shiwam Singh">
+<meta name="theme-color" content="#F4F7F9">
+<link rel="canonical" href="https://rocky-website.github.io/shiwam-portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Shiwam Singh, boundary layer meteorology, IIT Roorkee">
+<meta property="og:description" content="Shiwam Singh is a PhD researcher at IIT Roorkee working on surface and boundary layer processes in weather prediction models over the Himalaya.">
+<meta property="og:url" content="https://rocky-website.github.io/shiwam-portfolio/">
+<meta property="og:image" content="https://rocky-website.github.io/shiwam-portfolio/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script>
+/* Set day or night before first paint so the page never flashes the wrong palette,
+   and switch on the reveal styles (with a safety net if scripts fail). */
+(function(){var r=document.documentElement;r.classList.add('js');setTimeout(function(){r.classList.add('reveal-all')},3000);
+/* Sunrise and sunset in IST for the Central Himalaya (30.3 N, 78.4 E), recomputed for each day.
+   The site is in day mode between them unless the visitor flipped the switch during this visit. */
+function sun(){var d=new Date(Date.now()+198e5),n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),k=Math.PI/180,
+dec=23.44*Math.sin(2*Math.PI*(284+n)/365)*k,B=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),
+c=(Math.sin(-.833*k)-Math.sin(30.3*k)*Math.sin(dec))/(Math.cos(30.3*k)*Math.cos(dec)),H=Math.acos(Math.max(-1,Math.min(1,c)))/k/15,
+noon=12+(82.5-78.4)/15-eot/60;return{sr:noon-H,ss:noon+H}}
+function ist(){var d=new Date();return(d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600+5.5)%24}
+function clockMode(){var s=sun(),h=ist();return h>=s.sr&&h<s.ss?'day':'night'}
+window.siteSun={sun:sun,ist:ist,mode:clockMode};
+var m=null;try{localStorage.removeItem('ss-mode');m=sessionStorage.getItem('ss-mode')}catch(e){}
+if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
+</script>
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=4a2ad45c">
+<link rel="stylesheet" href="assets/css/alpine.css?v=4a2ad45c">
+<script defer src="assets/js/alpine.js?v=4a2ad45c"></script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Shiwam Singh","jobTitle":"PhD researcher, atmospheric science","affiliation":{"@type":"Organization","name":"Indian Institute of Technology Roorkee","department":"Centre of Excellence in Disaster Mitigation and Management"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Hyderabad"}],"knowsAbout":["Boundary layer meteorology","Surface layer parameterization","Monin-Obukhov similarity theory","Eddy covariance","WRF model","Numerical weather prediction","Mountain meteorology"],"url":"https://rocky-website.github.io/shiwam-portfolio/","image":"https://rocky-website.github.io/shiwam-portfolio/assets/img/home-portrait.jpg","sameAs":["https://scholar.google.co.in/citations?user=D6hiOkkAAAAJ&hl=en","https://www.researchgate.net/profile/Shiwam-Singh-2","https://www.linkedin.com/in/shiwam-singh-ab1392219"]}
+</script>
+</head>
+<body class="page-index hero-load">
+<noscript><style>.hero-load .hero *{opacity:1!important;transform:none!important}</style></noscript>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="mark" href="./" aria-label="Shiwam Singh, home">
+      <svg class="mark-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 31 L13 17 L19 24 L26 11 L37 31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 35.5 H36" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 3"/></svg>
+      <span class="mark-name">Shiwam Singh</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks and awards</a>
+      <a href="training.html">Training</a>
+      <a href="forecast.html">Forecast</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="find" type="button" data-open-search aria-label="Search the site (Ctrl K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="find-l">Search</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="mode" aria-label="Toggle night theme" type="button" data-mode-toggle aria-pressed="false" title="Switch between the daytime convective boundary layer and the night-time stable boundary layer">
+        <span class="mode-track" aria-hidden="true"><span class="mode-knob"></span></span>
+        <span class="mode-l"><span class="when-day">Day</span><span class="when-night">Night</span></span>
+      </button>
+      <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Main, mobile"><a href="./" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks and awards</a>
+      <a href="training.html">Training</a>
+      <a href="forecast.html">Forecast</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a></nav>
+</div>
+
+<main id="main">
+<section class="summit" aria-label="Introduction">
+  <img class="ridge active" fetchpriority="high" alt="" src="assets/img/dawn.webp">
+  <img class="ridge" alt="" data-photo="gallery/photos/himalaya-views-2025/01.jpg">
+  <img class="ridge" alt="" data-photo="gallery/photos/himalaya-views-2025/02.jpg">
+  <svg class="currents" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="summit-copy">
+    <div class="overline"><i></i> Boundary layer meteorology</div>
+    <h1>Shiwam <em>Singh</em></h1>
+    <p>I study how mountains shape the air above them and what that means for weather forecasts in the Himalaya.</p>
+    <a class="byline" href="about.html"><img src="assets/img/me-small.jpg" alt="" width="42" height="42"> PhD researcher <span>·</span> IIT Roorkee</a>
+    <div class="actions"><a href="research.html">Explore research <b>↗</b></a><a href="publications.html">Publications <b>↗</b></a></div>
+  </div>
+  <div class="deck">
+    <a href="#about-short" class="descend"><span>↓</span> Scroll to explore</a>
+    <div class="slideshow">
+      <div class="plate" aria-live="polite"><strong>01 / 03</strong> <span>Himalayan dawn</span></div>
+      <button aria-label="Previous landscape">←</button><button aria-label="Next landscape">→</button>
+    </div>
+  </div>
+</section>
+<section class="news" aria-label="Latest news">
+  <div class="news-in">
+    <p class="news-label"><span class="news-dot" aria-hidden="true"></span>Latest</p>
+    <div class="news-view">
+      <!-- Newest first. Add a new line at the top for each paper, talk, award or school. -->
+      <ul class="news-track">
+      <li><a href="talks.html#agu26"><time datetime="2026-12-11">11 Dec 2026</time><b>Presented</b> an online poster at the AGU26 Annual Meeting on a year-long evaluation of WRF surface layer schemes</a></li>
+      <li><a href="publications.html#scirep2026b"><time datetime="2026-11">November 2026</time><b>Published</b> Revisiting atmospheric surface layer characteristics at four contrasting turbulence sites, in Scientific Reports</a></li>
+      <li><a href="talks.html#tropmet26"><time datetime="2026-11-19">19 to 21 Nov 2026</time><b>Presented</b> a poster and gave a lightning oral talk at TROPMET 2026, NCMRWF Noida</a></li>
+      <li><a href="talks.html#rsd26"><time datetime="2026-10-13">13 Oct 2026</time><b>Presented</b> a poster on WRF surface-layer schemes at Research Scholar's Day 2026, IIT Roorkee</a></li>
+      <li><a href="talks.html#egu26"><time datetime="2026-05">May 2026</time><b>Gave an oral talk</b> at the EGU General Assembly 2026 in Vienna</a></li>
+      <li><a href="talks.html#aw-egu"><time datetime="2026-05">May 2026</time><b>Received</b> the EGU Early Career Scientist Travel Support</a></li>
+      <li><a href="publications.html#scirep2026"><time datetime="2026">2026</time><b>Published</b> an impact-based heat stress warning framework for a coastal city, in Scientific Reports</a></li>
+      <li><a href="talks.html#agu25"><time datetime="2025-12">December 2025</time><b>Presented</b> at the AGU Fall Meeting 2025</a></li>
+      <li><a href="talks.html#intromet25"><time datetime="2025-11">November 2025</time><b>Presented</b> a poster at INTROMET-2025, IITM Pune</a></li>
+      <li><a href="talks.html#aw-poster"><time datetime="2025-10-13">13 Oct 2025</time><b>Won</b> the best poster award at Research Scholar's Day 2025, IIT Roorkee</a></li>
+      <li><a href="training.html#hpc4climate"><time datetime="2025-07-28">Jul to Aug 2025</time><b>Attended</b> the HPC4Climate Summer School, Max Planck Institute for Meteorology, on a travel grant</a></li>
+      <li><a href="talks.html#aogs25"><time datetime="2025-07">July 2025</time><b>Presented</b> at AOGS 2025 in Singapore</a></li>
+      <li><a href="talks.html#jpgu25-wayanad"><time datetime="2025-05">May 2025</time><b>Presented</b> two talks at JpGU 2025 in Chiba, Japan</a></li>
+      <li><a href="training.html#ec-training"><time datetime="2025-05-02">May 2025</time><b>Attended</b> eddy covariance systems training by Campbell Scientific, Delhi</a></li>
+      <li><a href="publications.html#waf2025"><time datetime="2025">2025</time><b>Published</b> surface layer parameterization in extreme weather over mountains, in Weather and Forecasting</a></li>
+      <li><a href="publications.html#landslides2025"><time datetime="2025">2025</time><b>Published</b> the Wayanad landslide study, in Landslides</a></li>
+      <li><a href="training.html#nrsc-da"><time datetime="2025-01">January 2025</time><b>Attended</b> advanced data assimilation training at NRSC Hyderabad</a></li>
+      <li><a href="talks.html#agu24"><time datetime="2024-12">December 2024</time><b>Presented</b> at the AGU Fall Meeting 2024</a></li>
+      <li><a href="talks.html#gewex24"><time datetime="2024-07">July 2024</time><b>Co-authored</b> a poster at the 9th GEWEX Open Science Conference, Sapporo, presented by Prof. Piyush Srivastava</a></li>
+      <li><a href="talks.html#apstcdrr24"><time datetime="2024-07-12">July 2024</time><b>Presented</b> a poster at the 5th APSTCDRR, IIT Roorkee</a></li>
+      <li><a href="training.html#icts-da"><time datetime="2024-05">May 2024</time><b>Attended</b> the data assimilation school at ICTS Bengaluru</a></li>
+      </ul>
+    </div>
+    <a class="news-all" href="news.html">See all</a>
+    <button type="button" class="news-pause" aria-pressed="false">Pause</button>
+  </div>
+</section>
+
+<section class="sec" id="about-short">
+  <div class="wrap">
+    <div class="intro">
+      <div class="intro-text"><div class="overline"><i></i>My work</div>
+      <p class="statement">Weather models compute the exchange of heat, moisture and momentum at the ground with theory built for flat, uniform land. I test that theory against turbulence measurements from a mountain tower to see which parts still hold in complex terrain.</p>
+      <p class="statement-b">These errors do not stay at the ground. If the surface energy balance is wrong, the simulated convection is wrong too, and so is the forecast of heavy rain, which in the Himalaya means cloudbursts and landslides. I studied pure mathematics before this, so I am comfortable working inside the model equations.</p>
+      </div>
+      <figure class="me" data-me>
+        <svg class="me-lines" viewBox="0 0 400 500" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M-20 330 C60 290 110 340 190 302 S320 240 420 270"/>
+          <path d="M-20 362 C70 324 120 370 200 336 S330 278 420 304"/>
+          <path d="M-20 394 C80 358 130 400 210 370 S340 316 420 338"/>
+          <path d="M-20 60 C80 30 150 80 230 52 S350 10 420 34"/>
+        </svg>
+        <div class="me-frame"><img src="assets/img/home-portrait.jpg" width="960" height="1200" alt="Shiwam Singh, smiling, in a white shirt with trees behind him" loading="lazy" decoding="async"></div>
+        <figcaption><span>Research Scholar's Day 2026</span><span>IIT Roorkee</span></figcaption>
+      </figure>
+    </div>
+    <dl class="figs" aria-label="In numbers">
+      <div><dt>Peer-reviewed papers</dt><dd data-count="4">4</dd></div>
+      <div><dt>Talks and posters</dt><dd data-count="12">12</dd></div>
+      <div><dt>Countries presented in</dt><dd data-count="5">5</dd></div>
+      <div><dt>Schools and workshops</dt><dd data-count="10">10</dd></div>
+    </dl>
+
+    <div class="threads">
+      <div class="thread">
+        <svg viewBox="0 0 220 100" aria-hidden="true">
+          <path d="M10 88 H210 M18 94 V8" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/>
+          <path d="M18 74 C60 70 100 60 140 42 S195 14 210 10" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M18 74 C70 71 110 66 150 58 S195 50 210 48" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M18 74 C70 72 120 69 160 66 S200 62 210 61" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".55"/>
+        </svg>
+        <h3>Surface layer parameterization</h3>
+        <p>Monin-Obukhov similarity theory supplies the fluxes in almost every operational model. I compare stability functions against measured fluxes, especially at night when the air is stably stratified.</p>
+        <a href="research.html#explorer">Try the stability function explorer</a>
+      </div>
+      <div class="thread">
+        <svg viewBox="0 0 220 100" aria-hidden="true">
+          <path d="M30 96 V12" stroke="currentColor" stroke-width="2"/>
+          <path d="M30 22 H18 M30 46 H18 M30 70 H18" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="16" cy="22" r="2.6" fill="currentColor"/><circle cx="16" cy="46" r="2.6" fill="currentColor"/><circle cx="16" cy="70" r="2.6" fill="currentColor"/>
+          <g data-trace="50 50 165 26"></g><path class="static-trace" d="M50 50 l5 -14 l4 22 l5 -30 l4 26 l5 -12 l4 18 l5 -24 l4 14 l5 -8 l4 20 l5 -28 l4 22 l5 -10 l4 12 l5 -20 l4 16 l5 -6 l4 10 l5 -18 l4 22 l5 -14 l4 6 l5 -12 l4 18 l5 -22 l4 14 l5 -4 l4 8 l5 -16 l4 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+        <h3>Turbulence measurements</h3>
+        <p>Sonic anemometers on a mountain flux tower sample the wind 20 times a second. From those records I compute the turbulent fluxes, after despiking, rotation and quality control.</p>
+        <a href="research.html#tower">How the measurements work</a>
+      </div>
+      <div class="thread">
+        <svg viewBox="0 0 220 100" aria-hidden="true">
+          <path d="M6 92 C40 70 60 84 86 60 S130 30 160 44 S200 70 214 52" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/>
+          <path d="M6 96 C40 82 70 92 96 74 S140 52 168 62 S204 82 214 70" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.2"/>
+          <rect x="18" y="8" width="184" height="86" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="74" y="26" width="88" height="54" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="104" y="40" width="34" height="26" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <h3>High-resolution modelling</h3>
+        <p>I run WRF at kilometre scale over Uttarakhand and the Northwest Himalaya, change surface layer code at source level, and test the results against stations and reanalysis.</p>
+        <a href="research.html#modelling">Modelling work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap labtitle"><div class="overline"><i></i>Interactive model</div><h2>A day in a Himalayan valley</h2><p>Drag the clock or press play to see how sunlight changes the flow of air along the slopes.</p></div><section class="hero" id="valley" aria-label="Mountain weather simulation">
+  <div class="hero-stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  </div>
+  <aside class="scene-ui" data-scene-ui aria-label="Day cycle of the valley scene">
+    <div class="phases" aria-live="polite">
+      <div class="phase" data-phase="morning"><b>Morning transition</b><span>The ground starts to warm. The night-time inversion is eroded from below and a shallow mixed layer begins to grow.</span></div>
+      <div class="phase" data-phase="day"><b>Convective boundary layer</b><span>Sun-warmed slopes drive thermals and upslope winds. Turbulence mixes the air up to a capping inversion, and cumulus forms over the ridge.</span></div>
+      <div class="phase" data-phase="evening"><b>Evening transition</b><span>Surface heating fades and turbulence decays. The old mixed layer is left aloft as a residual layer while a stable layer forms at the ground.</span></div>
+      <div class="phase" data-phase="night"><b>Stable boundary layer</b><span>The ground cools, cold air drains down the slopes and pools in the valley. Turbulence is weak and intermittent, which is where flux schemes struggle most.</span></div>
+    </div>
+    <div class="dial">
+      <button class="play" type="button" data-play aria-pressed="false" aria-label="Play the day cycle">
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>
+      </button>
+      <div class="track">
+        <input type="range" min="0" max="1439" step="1" data-hour aria-label="Time of day in the scene">
+        <div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      </div>
+    </div>
+    <div class="dial-foot"><span data-hour-out class="num">--:--</span><button type="button" class="now-btn" data-now hidden>Back to now</button></div>
+  </aside>
+</section>
+
+<section class="fc-band" id="forecast" data-forecast="mini" aria-label="Local forecast">
+  <div class="wrap fc-band-in">
+    <div class="fb-a">
+      <p class="fc-k">Local forecast</p>
+      <p class="fb-place"><b data-fc-place>Finding your location</b></p>
+      <p class="fb-how"><span data-fc-how></span> <button type="button" class="loc-btn" data-fc-locate hidden>Use my device location</button></p>
+    </div>
+    <div class="fb-b" data-fc-mini><p class="fc-msg">Loading the forecast</p></div>
+    <div class="fb-c">
+      <a class="btn" href="forecast.html">Open the 7-day forecast</a>
+      <p class="fb-off">Not an official forecast. For official forecasts, follow <a href="https://mausam.imd.gov.in/" rel="noopener" target="_blank">IMD</a>. <a href="https://open-meteo.com/" rel="noopener" target="_blank">Weather data by Open-Meteo.com</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec map-sec" id="travel" data-find="Map|Where I have presented|Conferences and schools in Japan, the United States, Singapore, Austria, Germany and India">
+  <div class="wrap">
+    <div class="sec-h ml">
+      <div class="side">Talks and schools</div>
+      <div><h2>Where I have presented</h2><p>Conferences and schools I have attended from Roorkee. Hover or tap a place to see what I did there.</p></div>
+    </div>
+    <div class="travel" data-map></div>
+  </div>
+</section>
+
+<section class="sec tint" id="recent">
+  <div class="wrap">
+    <div class="sec-h ml">
+      <div class="side">Most recent first</div>
+      <div><h2>Recent</h2></div>
+    </div>
+    <ol class="log">
+      <li><time datetime="2026-11">November 2026</time><div><p class="t">Paper in Scientific Reports</p><p class="d">Revisiting atmospheric surface layer characteristics with data from four contrasting turbulence sites, from the Central Himalaya to the plains. <a href="publications.html#scirep2026b">Read it</a>.</p></div></li>
+      <li><time datetime="2026-11-19">November 2026</time><div><p class="t">Poster and lightning talk at TROPMET 2026, NCMRWF Noida</p><p class="d">How well surface-layer parameterizations capture turbulent fluxes over mountainous terrain. <a href="gallery.html#tropmet-2026">See the photos</a>.</p></div></li>
+      <li><time datetime="2026-10-13">October 2026</time><div><p class="t">Poster at Research Scholar's Day 2026, CoEDMM</p><p class="d">Evaluation of surface-layer parameterizations in WRF against year-long turbulence observations over the Central Himalaya, presented on the International Day for Disaster Risk Reduction. I also ran the registration desk that morning. <a href="gallery.html#iddrr-rsd-2026">See the photos</a>.</p></div></li>
+      <li><time datetime="2026-05">May 2026</time><div><p class="t">Talk at the EGU General Assembly 2026, Vienna</p><p class="d">Parameterization of surface layer processes under stable conditions over a mountainous region, an oral talk in session AS2.1 with an Early Career Scientist travel award from EGU. <a href="gallery.html#egu-2026">See the photos</a>.</p></div></li>
+      <li><time datetime="2026">2026</time><div><p class="t">Paper in Scientific Reports</p><p class="d">A framework for an impact-based heat stress warning system for a coastal city in India.</p></div></li>
+      <li><time datetime="2025-12">December 2025</time><div><p class="t">AGU Fall Meeting 2025</p><p class="d">Evaluation of different parameterizations for the computation of surface fluxes over a mountainous region.</p></div></li>
+      <li><time datetime="2025-11">November 2025</time><div><p class="t">Poster at INTROMET-2025, IITM Pune</p><p class="d">Evaluation of different similarity functions under stable conditions over a mountainous region. <a href="gallery.html#intromet-2025">See the photos</a>.</p></div></li>
+      <li><time datetime="2025-10-13">October 2025</time><div><p class="t">Best poster award at Research Scholar's Day, CoEDMM</p><p class="d">Analysis of the observed behaviour of heat and momentum fluxes over a mountainous region. <a href="gallery.html#iddrr-rsd-2025">See the photos</a>.</p></div></li>
+      <li><time datetime="2025-07-28">July 2025</time><div><p class="t">HPC4Climate Summer School, Max Planck Institute for Meteorology</p><p class="d">Eleven days in Lauenburg, Germany, on a travel grant.</p></div></li>
+    </ol>
+    <p style="margin-top:22px"><a href="talks.html">All talks and awards</a></p>
+  </div>
+</section>
+
+<section class="sec" id="photos" hidden data-gal-teaser>
+  <div class="wrap">
+    <div class="sec-h ml"><div class="side" data-teaser-meta>Photos</div><div><h2>Photos</h2><p>From conferences, schools and field visits.</p></div></div>
+    <div class="mosaic" data-teaser-grid></div>
+    <p class="mosaic-more"><a class="btn ghost" href="gallery.html">Open the gallery</a></p>
+  </div>
+</section>
+
+<section class="sec" id="selected">
+  <div class="wrap">
+    <div class="sec-h ml">
+      <div class="side">Peer reviewed</div>
+      <div><h2>Selected publications</h2></div>
+    </div>
+    <ol class="pubcards">
+      <li><a href="https://doi.org/10.1175/WAF-D-24-0178.1" rel="noopener" target="_blank">
+        <figure class="cover"><svg viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="url(#cv1)"/><defs><linearGradient id="cv1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F7A66"/><stop offset="1" stop-color="#0C3F3A"/></linearGradient></defs>
+<g class="rain"><path d="M30 14l-8 22M62 6l-8 22M96 18l-8 22M130 8l-8 22M166 16l-8 22M200 6l-8 22M224 22l-8 22M48 40l-8 22M112 44l-8 22M184 42l-8 22"/></g>
+<path class="mt2" d="M0 128L34 96 58 112 92 74 120 100 150 66 182 98 212 80 240 100V170H0Z"/><path class="mt1" d="M0 146C40 136 76 120 110 122S190 140 240 118V170H0Z"/>
+<g class="ln"><path d="M150 122V70M150 84h-12M150 100h-12"/><path d="M36 150c18 -34 26 -70 30 -110"/><path class="dash" d="M36 150c24 -30 40 -64 52 -104"/><path d="M26 150h74M36 156V36"/></g></svg></figure>
+        <p class="meta"><b>2025</b>Weather and Forecasting</p>
+        <h3>Parameterization of surface layer processes in extreme weather conditions over mountainous region</h3>
+        <p class="au"><b>Singh, S.</b> and Srivastava, P.</p>
+      </a></li>
+      <li><a href="https://doi.org/10.1038/s41598-026-81607-6" rel="noopener" target="_blank">
+        <figure class="cover"><svg viewBox="0 0 240 170" aria-hidden="true"><defs><linearGradient id="cv4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E8C9A"/><stop offset="1" stop-color="#1B4256"/></linearGradient></defs><rect width="240" height="170" fill="url(#cv4)"/>
+<path class="mt2" d="M0 128L22 84 40 66 58 88 72 120 120 118 128 112H170L176 124H240V170H0Z"/><path class="mt1" d="M0 150C40 142 90 140 130 142S200 146 240 140V170H0Z"/>
+<g class="ln"><path d="M40 66V30M40 38h-10M40 50h-10"/><path d="M100 119V83M100 91h-10M100 103h-10"/><path d="M150 112V76M150 84h-10M150 96h-10"/><path d="M206 124V88M206 96h-10M206 108h-10"/><path class="dash" d="M40 26C80 12 120 70 150 72S190 80 206 84"/></g></svg></figure>
+        <p class="meta"><b>2026</b>Scientific Reports</p>
+        <h3>Revisiting atmospheric surface layer characteristics based on data from four contrasting turbulence observation sites</h3>
+        <p class="au"><b>Singh, S.</b> and Srivastava, P.</p>
+      </a></li>
+      <li><a href="https://doi.org/10.1038/s41598-026-38639-9" rel="noopener" target="_blank">
+        <figure class="cover"><svg viewBox="0 0 240 170" aria-hidden="true"><defs><linearGradient id="cv2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B04A"/><stop offset=".62" stop-color="#DE6A3A"/><stop offset="1" stop-color="#B43A3C"/></linearGradient></defs><rect width="240" height="170" fill="url(#cv2)"/>
+<circle class="sunc" cx="178" cy="52" r="24"/><g class="rays"><circle cx="178" cy="52" r="34"/><circle cx="178" cy="52" r="46"/><circle cx="178" cy="52" r="60"/></g>
+<path class="city" d="M0 132h22V98h16v34h10V84h20v48h12v-30h14v30h10V72h18v60h12v-40h16v40h14v-22h18v22h18v-34h14v34h26v38H0Z"/>
+<g class="sea"><path d="M0 146c20 -6 40 6 60 0s40 -6 60 0 40 6 60 0 40 -6 60 0"/><path d="M0 158c20 -6 40 6 60 0s40 -6 60 0 40 6 60 0 40 -6 60 0"/></g>
+<g class="dots"><circle cx="24" cy="26" r="6"/><circle cx="46" cy="26" r="6"/><circle cx="68" cy="26" r="6"/><circle cx="90" cy="26" r="6"/></g></svg></figure>
+        <p class="meta"><b>2026</b>Scientific Reports</p>
+        <h3>A framework for impact-based heat stress warning system for a coastal city in India</h3>
+        <p class="au">Kacker, K., Utpal, A., <b>Singh, S.</b>, Srivastava, P. and 3 others</p>
+      </a></li>
+    </ol>
+    <p style="margin-top:22px"><a href="publications.html">All publications with citations</a></p>
+  </div>
+</section>
+
+<section class="sec cta-photo" id="say-hello">
+  <img class="cta-bg" src="gallery/photos/himalaya-views-2025/02.jpg" alt="" loading="lazy" decoding="async" width="2000" height="1462">
+  <div class="wrap ml">
+    <div class="side">Collaboration</div>
+    <div>
+      <p class="statement">If you work on mountain boundary layers, flux measurements or WRF over complex terrain, write to me. I would like to hear about it.</p>
+      <div class="btns" style="margin-top:26px">
+        <a class="btn" href="contact.html">Get in touch</a>
+        <button class="btn ghost" type="button" data-copy="shiwam_s@dm.iitr.ac.in" data-copied="Email address copied">Copy email address</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <svg class="foot-ridge" data-ridge viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 66 C120 38 200 56 320 32 S520 58 640 26 S860 50 980 28 S1140 48 1200 36 V90 H0Z"/>
+    <path class="near" d="M0 80 C150 58 260 78 400 54 S640 82 780 50 S1020 76 1200 58"/>
+    <path class="mast" d="M780 50 V22 M774 30 H786 M776 38 H784"/>
+  </svg>
+  <p class="foot-mark" aria-hidden="true">Shiwam Singh</p>
+  <div class="foot-in">
+    <div class="foot-a">
+      <p class="foot-name">Shiwam Singh</p>
+      <p>Weather and Climate Research Group, Centre of Excellence in Disaster Mitigation and Management, IIT Roorkee, Uttarakhand 247667, India</p>
+    </div>
+    <div class="foot-b">
+      <a href="mailto:shiwam_s@dm.iitr.ac.in">shiwam_s@dm.iitr.ac.in</a>
+      <a href="https://scholar.google.co.in/citations?user=D6hiOkkAAAAJ&amp;hl=en" rel="noopener" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Shiwam-Singh-2" rel="noopener" target="_blank">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/shiwam-singh-ab1392219" rel="noopener" target="_blank">LinkedIn</a>
+    </div>
+    <div class="foot-c">
+      <p>Roorkee <span data-clock>--:--</span> IST</p>
+      <p>Updated 20 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search the site">
+  <div class="search-box">
+    <input type="search" id="search-q" placeholder="Search papers, talks, methods, pages" autocomplete="off" aria-label="Search">
+    <ol class="search-r" id="search-r" role="listbox"></ol>
+    <p class="search-k"><kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+
+<script src="assets/js/search-index.js?v=4a2ad45c" defer></script>
+<script src="assets/js/site.js?v=4a2ad45c" defer></script>
+<script src="assets/js/hero.js?v=4a2ad45c" defer></script>
+<script src="assets/js/forecast.js?v=4a2ad45c" defer></script>
+<script src="assets/js/world-data.js?v=4a2ad45c" defer></script>
+<script src="assets/js/map.js?v=4a2ad45c" defer></script>
+</body>
+</html>
