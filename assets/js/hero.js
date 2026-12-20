@@ -8,8 +8,7 @@
    in the valley under a stable layer.
 
    The scene starts at the current time in India and follows the clock. The
-   scrubber lets a visitor move through the day; the page's day/night palette
-   follows the scene so the text stays readable. */
+   scrubber changes only the time shown in the valley. */
 (function () {
   'use strict';
   var cv = document.getElementById('scene');
@@ -32,7 +31,7 @@
     return (u + 5.5) % 24;
   }
   var T = istHour();                          /* unwrapped scene time in hours */
-  var live = true, playing = false, anim = null, coupling = true;
+  var live = true, playing = false, anim = null;
   function hour() { return ((T % 24) + 24) % 24; }
 
   function smooth(e0, e1, x) { var k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); }
@@ -428,7 +427,7 @@
     if (anim) {
       var k = Math.min(1, (now - anim.t0) / anim.ms);
       T = lerp(anim.from, anim.to, ease(k));
-      if (k >= 1) { anim = null; coupling = true; }
+      if (k >= 1) { anim = null; }
     } else if (playing) {
       T += 1 / 50;                              /* about 50 seconds for a full day at 60 fps */
     } else if (live) {
@@ -436,17 +435,6 @@
       T = istHour() + Math.floor(T / 24) * 24;
       if (hour() < was) daySun();              /* past midnight: new day, new sunrise and sunset */
     }
-  }
-
-  /* keep the page palette in step with the scene */
-  var lastNight = null;
-  function couple() {
-    var n = S.N > .5;
-    if (n === lastNight) return;
-    lastNight = n;
-    if (!coupling) return;
-    var want = n ? 'night' : 'day';
-    if (document.documentElement.getAttribute('data-mode') !== want && window.siteSetMode) window.siteSetMode(want, false, 'scene');
   }
 
   /* ---------------- controls ---------------- */
@@ -470,33 +458,16 @@
   }
   if (ui) {
     range.addEventListener('input', function () {
-      live = false; playing = false; anim = null; coupling = true; setPlay();
+      live = false; playing = false; anim = null; setPlay();
       T = Math.floor(T / 24) * 24 + range.value / 60;
     });
-    playBtn.addEventListener('click', function () { playing = !playing; live = false; anim = null; coupling = true; setPlay(); });
-    nowBtn.addEventListener('click', function () { playing = false; setPlay(); var target = istHour(); anim = null; coupling = true; goTo(target, 1400); live = true; });
+    playBtn.addEventListener('click', function () { playing = !playing; live = false; anim = null; setPlay(); });
+    nowBtn.addEventListener('click', function () { playing = false; setPlay(); var target = istHour(); anim = null; goTo(target, 1400); live = true; });
     function setPlay() { playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false'); playBtn.setAttribute('aria-label', playing ? 'Pause the day cycle' : 'Play the day cycle'); }
     setPlay();
   }
 
-  /* the header switch moves the scene to midday or to the small hours */
-  window.addEventListener('modechange', function (e) {
-    var d = e.detail || {};
-    if (d.source !== 'user') return;
-    live = false; playing = false; coupling = false;
-    if (playBtn) playBtn.setAttribute('aria-pressed', 'false');
-    goTo(d.mode === 'night' ? 1 : 13);
-  });
-
-  /* a switch flipped earlier in this visit that disagrees with the clock wins at load */
-  (function () {
-    var pref = null; try { pref = sessionStorage.getItem('ss-mode'); } catch (e) {}
-    state();
-    if (pref === 'day' && S.N > .5) { T = Math.floor(T / 24) * 24 + 13; live = false; }
-    if (pref === 'night' && S.N < .5) { T = Math.floor(T / 24) * 24 + 1; live = false; }
-    state(); lastNight = null;
-  })();
-
+  state();
   /* ---------------- plumbing ---------------- */
   function resize() {
     var r = cv.getBoundingClientRect();
@@ -514,7 +485,7 @@
     if (visible && running) {
       if (!reduce) { step(); draw(); }
       else if (anim || now - lastSlow > 1000) { draw(); lastSlow = now; }
-      couple(); syncUI();
+      syncUI();
     }
     requestAnimationFrame(loop);
   }

@@ -26,59 +26,21 @@
     e.preventDefault();
   });
 
-  /* =========================================================
-     Day / night
-     source 'user'  : the header switch, remembered for this visit, circular reveal
-     source 'scene' : the home-page day cycle, smooth cross-fade, not remembered
-     source 'clock' : sunrise or sunset passing on other pages, cross-fade
-     ========================================================= */
-  function apply(m) {
-    root.setAttribute('data-mode', m);
-    $$('[data-mode-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', m === 'night' ? 'true' : 'false'); });
-    var meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', m === 'night' ? '#EEF2F6' : '#F4F7F9');
+  // Both reading palettes are light, independent of local time.
+  const paper = $('[data-mode-toggle]');
+  function setPaper(warm) {
+    root.dataset.paper = warm ? 'warm' : 'white';
+    paper.setAttribute('aria-pressed', String(warm));
+    $('meta[name="theme-color"]').content = warm ? '#faf6ec' : '#fcfdfb';
+    window.dispatchEvent(new CustomEvent('modechange'));
   }
-  function setMode(m, remember, source, origin) {
-    if (m === root.getAttribute('data-mode')) { if (remember) store(m); return; }
-    if (remember) store(m);
-    var fire = function () { window.dispatchEvent(new CustomEvent('modechange', { detail: { mode: m, source: source || 'user' } })); };
-    if (source === 'user' && document.startViewTransition && !reduce) {
-      root.classList.add('vt-theme');
-      var x = origin ? origin.x : innerWidth - 80, y = origin ? origin.y : 32;
-      var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      var vt = document.startViewTransition(function () { apply(m); });
-      vt.ready.then(function () {
-        root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
-          { duration: 750, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
-      }).catch(function () {});
-      vt.finished.finally(function () { root.classList.remove('vt-theme'); });
-    } else {
-      root.classList.add('theming');
-      apply(m);
-      clearTimeout(setMode._t); setMode._t = setTimeout(function () { root.classList.remove('theming'); }, 950);
-    }
-    fire();
-  }
-  /* A flip of the switch holds for this visit only; the next visit follows the clock again. */
-  function store(m) { try { sessionStorage.setItem('ss-mode', m); } catch (e) {} }
-  function chosen() { try { return sessionStorage.getItem('ss-mode'); } catch (e) { return null; } }
-  window.siteSetMode = setMode;
-  apply(root.getAttribute('data-mode') === 'night' ? 'night' : 'day');
-  /* Pages left open change over at sunrise and sunset by themselves. The home page
-     does this through its day-cycle scene instead. */
-  if (window.siteSun && !document.getElementById('scene')) {
-    setInterval(function () {
-      if (chosen()) return;
-      var m = window.siteSun.mode();
-      if (m !== root.getAttribute('data-mode')) setMode(m, false, 'clock');
-    }, 60000);
-  }
-  $$('[data-mode-toggle]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var r = b.getBoundingClientRect();
-      setMode(root.getAttribute('data-mode') === 'night' ? 'day' : 'night', true, 'user', { x: r.left + r.width / 2, y: r.top + r.height / 2 });
-    });
-  });
+  setPaper(root.dataset.paper === 'warm');
+  paper.onclick = () => {
+    const warm = root.dataset.paper !== 'warm';
+    if (!reduce && document.startViewTransition) document.startViewTransition(() => setPaper(warm));
+    else setPaper(warm);
+    try { localStorage.setItem('reading-paper', warm ? 'warm' : 'white'); } catch {}
+  };
 
   /* =========================================================
      Header: shadow line, scroll progress, mobile menu
@@ -589,15 +551,6 @@
     /* dash length in screen pixels, a little longer than the line itself */
     $('.near', ridge).style.setProperty('--len', Math.ceil(innerWidth * 1.1));
     if (io) io.observe(ridge); else ridge.classList.add('in');
-  }
-
-  /* hero drifts up and thins out as the page scrolls past it */
-  var heroEl = $('.summit');
-  if (heroEl && !reduce) {
-    var hsRaf = 0;
-    var hsTick = function () { hsRaf = 0; var h = heroEl.offsetHeight || 1; heroEl.style.setProperty('--hs', Math.max(0, Math.min(1, scrollY / (h * .85))).toFixed(3)); };
-    window.addEventListener('scroll', function () { if (!hsRaf && scrollY < heroEl.offsetHeight * 1.2) hsRaf = requestAnimationFrame(hsTick); }, { passive: true });
-    hsTick();
   }
 
   /* opening statement: words darken in reading order as the paragraph crosses the screen */

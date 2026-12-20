@@ -16,26 +16,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <script>
-/* Set day or night before first paint so the page never flashes the wrong palette,
+/* Set the reading palette before first paint so the page never flashes the wrong palette,
    and switch on the reveal styles (with a safety net if scripts fail). */
 (function(){var r=document.documentElement;r.classList.add('js');setTimeout(function(){r.classList.add('reveal-all')},3000);
 /* Sunrise and sunset in IST for the Central Himalaya (30.3 N, 78.4 E), recomputed for each day.
-   The site is in day mode between them unless the visitor flipped the switch during this visit. */
+   Only the valley simulation follows the sun. */
 function sun(){var d=new Date(Date.now()+198e5),n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),k=Math.PI/180,
 dec=23.44*Math.sin(2*Math.PI*(284+n)/365)*k,B=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),
 c=(Math.sin(-.833*k)-Math.sin(30.3*k)*Math.sin(dec))/(Math.cos(30.3*k)*Math.cos(dec)),H=Math.acos(Math.max(-1,Math.min(1,c)))/k/15,
 noon=12+(82.5-78.4)/15-eot/60;return{sr:noon-H,ss:noon+H}}
 function ist(){var d=new Date();return(d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600+5.5)%24}
-function clockMode(){var s=sun(),h=ist();return h>=s.sr&&h<s.ss?'day':'night'}
-window.siteSun={sun:sun,ist:ist,mode:clockMode};
-var m=null;try{localStorage.removeItem('ss-mode');m=sessionStorage.getItem('ss-mode')}catch(e){}
-if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
+window.siteSun={sun:sun,ist:ist};
+try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}catch(e){}})();
 </script>
 <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=4a2ad45c">
-<link rel="stylesheet" href="assets/css/alpine.css?v=4a2ad45c">
-<script defer src="assets/js/alpine.js?v=4a2ad45c"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=08a9c52b">
+<link rel="stylesheet" href="assets/css/alpine.css?v=08a9c52b">
+<script defer src="assets/js/alpine.js?v=08a9c52b"></script>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Shiwam Singh","jobTitle":"PhD researcher, atmospheric science","affiliation":{"@type":"Organization","name":"Indian Institute of Technology Roorkee","department":"Centre of Excellence in Disaster Mitigation and Management"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Hyderabad"}],"knowsAbout":["Boundary layer meteorology","Surface layer parameterization","Monin-Obukhov similarity theory","Eddy covariance","WRF model","Numerical weather prediction","Mountain meteorology"],"url":"https://rocky-website.github.io/shiwam-portfolio/","image":"https://rocky-website.github.io/shiwam-portfolio/assets/img/home-portrait.jpg","sameAs":["https://scholar.google.co.in/citations?user=D6hiOkkAAAAJ&hl=en","https://www.researchgate.net/profile/Shiwam-Singh-2","https://www.linkedin.com/in/shiwam-singh-ab1392219"]}
@@ -67,9 +65,8 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span class="find-l">Search</span><kbd>Ctrl K</kbd>
       </button>
-      <button class="mode" aria-label="Toggle night theme" type="button" data-mode-toggle aria-pressed="false" title="Switch between the daytime convective boundary layer and the night-time stable boundary layer">
-        <span class="mode-track" aria-hidden="true"><span class="mode-knob"></span></span>
-        <span class="mode-l"><span class="when-day">Day</span><span class="when-night">Night</span></span>
+      <button class="mode" aria-label="Warm paper" type="button" data-mode-toggle aria-pressed="false" title="Switch between white and warm paper">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
       </button>
       <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
         <span></span><span></span>
@@ -93,24 +90,25 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
 
 <main id="main">
 <section class="summit" aria-label="Introduction">
-  <img class="ridge active" fetchpriority="high" alt="" src="assets/img/dawn.webp">
-  <img class="ridge" alt="" data-photo="gallery/photos/himalaya-views-2025/01.jpg">
-  <img class="ridge" alt="" data-photo="gallery/photos/himalaya-views-2025/02.jpg">
-  <svg class="currents" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg class="currents" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"></svg>
   <div class="summit-copy">
-    <div class="overline"><i></i> Boundary layer meteorology</div>
+    <div class="overline">Boundary layer meteorology</div>
     <h1>Shiwam <em>Singh</em></h1>
-    <p>I study how mountains shape the air above them and what that means for weather forecasts in the Himalaya.</p>
-    <a class="byline" href="about.html"><img src="assets/img/me-small.jpg" alt="" width="42" height="42"> PhD researcher <span>·</span> IIT Roorkee</a>
-    <div class="actions"><a href="research.html">Explore research <b>↗</b></a><a href="publications.html">Publications <b>↗</b></a></div>
+    <p>I’m a PhD researcher at IIT Roorkee. I use measurements from a tower in the Himalaya to understand why weather models often predict stronger winds than we observe.</p>
+    <div class="actions"><a href="research.html">My research <span>↗</span></a><a href="publications.html">Publications <span>↗</span></a></div>
   </div>
-  <div class="deck">
-    <a href="#about-short" class="descend"><span>↓</span> Scroll to explore</a>
-    <div class="slideshow">
-      <div class="plate" aria-live="polite"><strong>01 / 03</strong> <span>Himalayan dawn</span></div>
-      <button aria-label="Previous landscape">←</button><button aria-label="Next landscape">→</button>
+  <figure class="journal">
+    <div class="window">
+      <img class="ridge active" fetchpriority="high" src="assets/img/ridge-terrace.jpg" alt="Shiwam Singh on a terrace overlooking the Himalaya">
+      <img class="ridge" data-photo="gallery/photos/himalaya-views-2025/01.jpg" alt="Clouds filling a Himalayan valley" aria-hidden="true">
+      <img class="ridge" data-photo="gallery/photos/himalaya-views-2025/02.jpg" alt="Sunlit forested ridges and scattered clouds" aria-hidden="true">
     </div>
-  </div>
+    <div class="print" aria-hidden="true"><img src="gallery/thumbs/himalaya-views-2025/01.jpg" alt=""></div>
+    <figcaption class="slideshow">
+      <div class="plate" aria-live="polite"><strong>01 / 03</strong> <span>In the Himalaya</span></div>
+      <button aria-label="Previous photograph">←</button><button aria-label="Next photograph">→</button>
+    </figcaption>
+  </figure>
 </section>
 <section class="news" aria-label="Latest news">
   <div class="news-in">
@@ -149,9 +147,9 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
 <section class="sec" id="about-short">
   <div class="wrap">
     <div class="intro">
-      <div class="intro-text"><div class="overline"><i></i>My work</div>
-      <p class="statement">Weather models compute the exchange of heat, moisture and momentum at the ground with theory built for flat, uniform land. I test that theory against turbulence measurements from a mountain tower to see which parts still hold in complex terrain.</p>
-      <p class="statement-b">These errors do not stay at the ground. If the surface energy balance is wrong, the simulated convection is wrong too, and so is the forecast of heavy rain, which in the Himalaya means cloudbursts and landslides. I studied pure mathematics before this, so I am comfortable working inside the model equations.</p>
+      <div class="intro-text"><div class="overline"><i></i>At Ranichauri</div>
+      <p class="statement">What happens to the wind when it meets a forested slope? That question is at the centre of my PhD.</p>
+      <p class="statement-b">A sonic anemometer on the tower records the wind 20 times a second. I compare those measurements with simulations from the Weather Research and Forecasting (WRF) model. When the two disagree, I look at how the model accounts for the effects of trees, slopes and surface heating.</p>
       </div>
       <figure class="me" data-me>
         <svg class="me-lines" viewBox="0 0 400 500" aria-hidden="true" preserveAspectRatio="none">
@@ -210,7 +208,7 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
   </div>
 </section>
 
-<div class="wrap labtitle"><div class="overline"><i></i>Interactive model</div><h2>A day in a Himalayan valley</h2><p>Drag the clock or press play to see how sunlight changes the flow of air along the slopes.</p></div><section class="hero" id="valley" aria-label="Mountain weather simulation">
+<div class="wrap labtitle"><div class="overline"><i></i>Valley winds</div><h2>A day in a Himalayan valley</h2><p>Watch the air move uphill as the slopes warm. Move the clock past sunset to see the flow reverse.</p></div><section class="hero" id="valley" aria-label="Mountain weather simulation">
   <div class="hero-stage">
   <canvas id="scene" aria-hidden="true"></canvas>
   </div>
@@ -250,11 +248,11 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
   </div>
 </section>
 
-<section class="sec map-sec" id="travel" data-find="Map|Where I have presented|Conferences and schools in Japan, the United States, Singapore, Austria, Germany and India">
+<section class="sec map-sec" id="travel" data-find="Map|Talks and summer schools|Conferences and schools in Japan, the United States, Singapore, Austria, Germany and India">
   <div class="wrap">
     <div class="sec-h ml">
       <div class="side">Talks and schools</div>
-      <div><h2>Where I have presented</h2><p>Conferences and schools I have attended from Roorkee. Hover or tap a place to see what I did there.</p></div>
+      <div><h2>Talks and summer schools</h2><p>Select a city to see the talks, posters and summer schools associated with it.</p></div>
     </div>
     <div class="travel" data-map></div>
   </div>
@@ -263,8 +261,8 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
 <section class="sec tint" id="recent">
   <div class="wrap">
     <div class="sec-h ml">
-      <div class="side">Most recent first</div>
-      <div><h2>Recent</h2></div>
+      <div class="side">Updates</div>
+      <div><h2>Recent work</h2></div>
     </div>
     <ol class="log">
       <li><time datetime="2026-11">November 2026</time><div><p class="t">Paper in Scientific Reports</p><p class="d">Revisiting atmospheric surface layer characteristics with data from four contrasting turbulence sites, from the Central Himalaya to the plains. <a href="publications.html#scirep2026b">Read it</a>.</p></div></li>
@@ -333,9 +331,9 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
   <div class="wrap ml">
     <div class="side">Collaboration</div>
     <div>
-      <p class="statement">If you work on mountain boundary layers, flux measurements or WRF over complex terrain, write to me. I would like to hear about it.</p>
+      <p class="statement">Working with tower data or running WRF over mountains? I’d love to compare notes.</p>
       <div class="btns" style="margin-top:26px">
-        <a class="btn" href="contact.html">Get in touch</a>
+        <a class="btn" href="contact.html">Contact me</a>
         <button class="btn ghost" type="button" data-copy="shiwam_s@dm.iitr.ac.in" data-copied="Email address copied">Copy email address</button>
       </div>
     </div>
@@ -377,11 +375,11 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
   </div>
 </div>
 
-<script src="assets/js/search-index.js?v=4a2ad45c" defer></script>
-<script src="assets/js/site.js?v=4a2ad45c" defer></script>
-<script src="assets/js/hero.js?v=4a2ad45c" defer></script>
-<script src="assets/js/forecast.js?v=4a2ad45c" defer></script>
-<script src="assets/js/world-data.js?v=4a2ad45c" defer></script>
-<script src="assets/js/map.js?v=4a2ad45c" defer></script>
+<script src="assets/js/search-index.js?v=08a9c52b" defer></script>
+<script src="assets/js/site.js?v=08a9c52b" defer></script>
+<script src="assets/js/hero.js?v=08a9c52b" defer></script>
+<script src="assets/js/forecast.js?v=08a9c52b" defer></script>
+<script src="assets/js/world-data.js?v=08a9c52b" defer></script>
+<script src="assets/js/map.js?v=08a9c52b" defer></script>
 </body>
 </html>

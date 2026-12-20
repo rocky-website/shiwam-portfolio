@@ -16,26 +16,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <script>
-/* Set day or night before first paint so the page never flashes the wrong palette,
+/* Set the reading palette before first paint so the page never flashes the wrong palette,
    and switch on the reveal styles (with a safety net if scripts fail). */
 (function(){var r=document.documentElement;r.classList.add('js');setTimeout(function(){r.classList.add('reveal-all')},3000);
 /* Sunrise and sunset in IST for the Central Himalaya (30.3 N, 78.4 E), recomputed for each day.
-   The site is in day mode between them unless the visitor flipped the switch during this visit. */
+   Only the valley simulation follows the sun. */
 function sun(){var d=new Date(Date.now()+198e5),n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),k=Math.PI/180,
 dec=23.44*Math.sin(2*Math.PI*(284+n)/365)*k,B=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),
 c=(Math.sin(-.833*k)-Math.sin(30.3*k)*Math.sin(dec))/(Math.cos(30.3*k)*Math.cos(dec)),H=Math.acos(Math.max(-1,Math.min(1,c)))/k/15,
 noon=12+(82.5-78.4)/15-eot/60;return{sr:noon-H,ss:noon+H}}
 function ist(){var d=new Date();return(d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600+5.5)%24}
-function clockMode(){var s=sun(),h=ist();return h>=s.sr&&h<s.ss?'day':'night'}
-window.siteSun={sun:sun,ist:ist,mode:clockMode};
-var m=null;try{localStorage.removeItem('ss-mode');m=sessionStorage.getItem('ss-mode')}catch(e){}
-if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
+window.siteSun={sun:sun,ist:ist};
+try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}catch(e){}})();
 </script>
 <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=4a2ad45c">
-<link rel="stylesheet" href="assets/css/alpine.css?v=4a2ad45c">
-<script defer src="assets/js/alpine.js?v=4a2ad45c"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=08a9c52b">
+<link rel="stylesheet" href="assets/css/alpine.css?v=08a9c52b">
+<script defer src="assets/js/alpine.js?v=08a9c52b"></script>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Shiwam Singh","jobTitle":"PhD researcher, atmospheric science","affiliation":{"@type":"Organization","name":"Indian Institute of Technology Roorkee","department":"Centre of Excellence in Disaster Mitigation and Management"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Hyderabad"}],"knowsAbout":["Boundary layer meteorology","Surface layer parameterization","Monin-Obukhov similarity theory","Eddy covariance","WRF model","Numerical weather prediction","Mountain meteorology"],"url":"https://rocky-website.github.io/shiwam-portfolio/","image":"https://rocky-website.github.io/shiwam-portfolio/assets/img/home-portrait.jpg","sameAs":["https://scholar.google.co.in/citations?user=D6hiOkkAAAAJ&hl=en","https://www.researchgate.net/profile/Shiwam-Singh-2","https://www.linkedin.com/in/shiwam-singh-ab1392219"]}
@@ -67,9 +65,8 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span class="find-l">Search</span><kbd>Ctrl K</kbd>
       </button>
-      <button class="mode" aria-label="Toggle night theme" type="button" data-mode-toggle aria-pressed="false" title="Switch between the daytime convective boundary layer and the night-time stable boundary layer">
-        <span class="mode-track" aria-hidden="true"><span class="mode-knob"></span></span>
-        <span class="mode-l"><span class="when-day">Day</span><span class="when-night">Night</span></span>
+      <button class="mode" aria-label="Warm paper" type="button" data-mode-toggle aria-pressed="false" title="Switch between white and warm paper">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
       </button>
       <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
         <span></span><span></span>
@@ -96,7 +93,7 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
   <div class="wrap">
     <figure class="field-print"><img src="gallery/photos/himalaya-views-2025/02.jpg" alt=""><figcaption>Himalayan ridges · 2025</figcaption></figure>
     <h1>Forecast</h1>
-    <p>Weather, air quality and advisories for the next seven days, worked out for wherever you are reading this.</p>
+    <p>A seven-day forecast for IIT Roorkee. Choose your location to see the weather and air quality where you are.</p>
   </div>
 </section>
 
@@ -184,8 +181,8 @@ if(m!=='day'&&m!=='night')m=clockMode();r.setAttribute('data-mode',m)})();
   </div>
 </div>
 
-<script src="assets/js/search-index.js?v=4a2ad45c" defer></script>
-<script src="assets/js/site.js?v=4a2ad45c" defer></script>
-<script src="assets/js/forecast.js?v=4a2ad45c" defer></script>
+<script src="assets/js/search-index.js?v=08a9c52b" defer></script>
+<script src="assets/js/site.js?v=08a9c52b" defer></script>
+<script src="assets/js/forecast.js?v=08a9c52b" defer></script>
 </body>
 </html>

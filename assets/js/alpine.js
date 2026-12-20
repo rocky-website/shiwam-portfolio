@@ -1,8 +1,24 @@
 (() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const easing = 'cubic-bezier(.2,.7,.18,1)';
+  // A single observer lets photographs settle into place as they enter the page.
+  if ('IntersectionObserver' in window && !motion.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (!motion.matches) target.animate([
+          {clipPath:'inset(9% 0 12%)', opacity:0.35},
+          {clipPath:'inset(0%)',opacity:1}
+        ],{duration:850,easing});
+      }
+    });
+    document.querySelectorAll('.me-frame, .portrait, .band-photo, .pub .cover, .labtitle, .rc, .pubcards li').forEach(el=>observer.observe(el));
+  }
   const hero = document.querySelector('.summit');
   if (!hero) return;
   const images = [...hero.querySelectorAll('.ridge')];
-  const titles = ['Himalayan dawn', 'Above the clouds', 'Layered ridges'];
+  const titles = ['In the Himalaya', 'Above the clouds', 'Layered ridges'];
   const plate = hero.querySelector('.plate');
   let index = 0, request = 0;
   async function show(step) {
@@ -16,7 +32,16 @@
     }
     if (id !== request) return;
     index = next;
-    images.forEach((item, i) => item.classList.toggle('active', i === index));
+    images.forEach((item, i) => {
+      item.classList.toggle('active', i === index);
+      item.setAttribute('aria-hidden', String(i !== index));
+    });
+    const inset = hero.querySelector('.print img');
+    inset.src = ['gallery/thumbs/himalaya-views-2025/01.jpg','gallery/thumbs/himalaya-views-2025/02.jpg','assets/img/ridge-terrace.jpg'][index];
+    if (!motion.matches) {
+      inset.animate([{opacity:.1},{opacity:1}],{duration:650,easing});
+      plate.animate([{transform:'translateY(6px)',opacity:.2},{transform:'none',opacity:1}],{duration:470,easing});
+    }
     plate.firstElementChild.textContent = '0' + (index + 1) + ' / 03';
     plate.lastElementChild.textContent = titles[index];
   }
@@ -38,17 +63,15 @@
     start=null;
   });
   const svg = hero.querySelector('.currents');
-  for(let i=0;i<23;i++){
+  const group = document.createElementNS(svg.namespaceURI,'g');
+  svg.append(group);
+  for(let i=0;i<16;i++){
     const line = document.createElementNS(svg.namespaceURI,'path');
-    const y = 500 + i * 7;
-    line.setAttribute('d', 'M200 '+y+' C 700 '+(y+100)+' 770 '+(y-110)+' 1000 '+(y-45)+' S 1320 '+(y-15)+' 1520 '+(y-165-i*3));
-    line.style.animationDuration = (15 + (i*11)%12)+'s';
-    line.style.animationDelay = -i*3.7+'s';
-    line.style.opacity = 0.15 + i%4 * .06;
-    svg.append(line);
+    const y=110+i*9;
+    line.setAttribute('d','M-100 '+y+' C 35 '+(y-100+i*3)+' 160 '+(y+150)+' 410 '+(y+105)+' S 1200 '+(y-170)+' 1560 '+(y-70));
+    group.append(line);
   }
-  new IntersectionObserver(([entry]) => {
-    svg.style.visibility = entry.isIntersecting ? 'visible' : 'hidden';
-    for (const line of svg.children) line.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+    group.style.animationPlayState=entry.isIntersecting?'running':'paused';
   }).observe(hero);
 })();

@@ -1,6 +1,6 @@
 # Shiwam Singh | Mountain meteorology
 
-Independent redesign of the original portfolio at commit a0bf9c6. Static site with no runtime dependencies beyond the browser and external forecast APIs. The opening landscape is an AI illustration. The next two slides are from the Himalayan photo archive.
+Independent redesign of the original portfolio at commit a0bf9c6. Static site with no runtime dependencies beyond the browser and external forecast APIs. The homepage uses three photographs from the Himalayan archive. White and warm paper are independent of the valley simulation. One INTROMET image loads from the original public archive.
 
 
 
@@ -10,8 +10,8 @@ Independent redesign of the original portfolio at commit a0bf9c6. Static site wi
 |---|---|---|
 | `src/pages/*.html` | The text of each page | Yes. This is where content lives. |
 | `src/layout.html` | Header, footer and `<head>` shared by every page | Yes |
-| `assets/css/site.css` | Base styling, including the day and night palettes | Yes |
-| `assets/js/site.js` | Day/night switch, menu, search (Ctrl K), citation boxes, filters | Yes |
+| `assets/css/site.css` | Base styling, and the simulation styles | Yes |
+| `assets/js/site.js` | Paper colour switch, menu, search (Ctrl K), citation boxes, filters | Yes |
 | `assets/js/hero.js` | The animated valley on the home page | Yes |
 | `assets/js/explorer.js` | Stability function explorer on the Research page | Yes |
 | `assets/js/forecast.js` | The Forecast page (weather, 7-day chart, air quality, advisories for the visitor's location) and the weather band on the home page. Data: Open-Meteo, CAMS, Google WeatherNext 2 | Yes |
