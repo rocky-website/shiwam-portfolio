@@ -423,13 +423,16 @@
     if (dh < .05) return;
     anim = { from: T, to: T + dh, t0: performance.now(), ms: reduce ? 1 : (ms || 1500 + dh * 110) };
   }
+  var previousTick;
   function tickTime(now) {
+    var dt = previousTick == null ? 0 : Math.min(now - previousTick, 100);
+    previousTick = now;
     if (anim) {
       var k = Math.min(1, (now - anim.t0) / anim.ms);
       T = lerp(anim.from, anim.to, ease(k));
       if (k >= 1) { anim = null; }
     } else if (playing) {
-      T += 1 / 50;                              /* about 50 seconds for a full day at 60 fps */
+      T += dt * 24 / 50000;                              /* about 50 seconds for a full day at 60 fps */
     } else if (live) {
       var was = hour();
       T = istHour() + Math.floor(T / 24) * 24;
@@ -457,6 +460,21 @@
     nowBtn.hidden = live && !anim && !playing;
   }
   if (ui) {
+    var presets = document.querySelectorAll('[data-time]');
+    function highlight(selected) {
+      presets.forEach(function(b) {b.setAttribute('aria-pressed', String(b === selected));});
+    }
+    presets.forEach(function (b) {
+      b.onclick = function () {
+        live = playing = false; anim = null; setPlay(); highlight(b);
+        var target = Number(b.dataset.time);
+        if (reduce || Math.abs(hour()-target)<.05) T = target;
+        else goTo(target, 1250);
+      };
+    });
+    highlight(null);
+    ui.addEventListener('input',function(){highlight(null);});
+    ui.addEventListener('click',function(e){if(e.target.closest('button')) highlight(null);});
     range.addEventListener('input', function () {
       live = false; playing = false; anim = null; setPlay();
       T = Math.floor(T / 24) * 24 + range.value / 60;

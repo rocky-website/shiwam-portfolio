@@ -183,13 +183,18 @@
     var items = $$('[data-tags]', list);
     if (counter) counter.textContent = items.filter(function (it) { return !it.hidden; }).length;
     pill(bar);
-    bar.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
-      $$('button', bar).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      var f = b.getAttribute('data-f'), n = 0;
+    var search = list.id === 'pub-list' && $('#paper-query');
+    var download = $('#export-bib');
+    function filterList() {
+      var f = $('button[aria-pressed="true"]', bar).dataset.f, n = 0;
+      var query = search ? search.value.trim().toLowerCase().split(/\s+/) : [];
       flip(items, function () {
         items.forEach(function (it) {
           var show = f === 'all' || it.getAttribute('data-tags').split(' ').indexOf(f) > -1;
+          if (search) {
+            var text = ['h3','.au','.yr','.jr','.meta'].map(function(sel){return $(sel,it)?.textContent||'';}).join(' ').toLowerCase();
+            show = show && query.every(function(word){return text.includes(word);});
+          }
           it.hidden = !show; if (show) { n++; it.classList.add('in'); }
         });
       });
@@ -197,7 +202,30 @@
         counter.textContent = n;
         if (!reduce) counter.animate([{ opacity: .2, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' });
       }
+      if (search) {
+        $('#no-papers').hidden = n > 0;
+        download.disabled = n === 0;
+        download.textContent = 'Download BibTeX (' + n + ')';
+      }
+    }
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      $$('button', bar).forEach(function(x) {x.setAttribute('aria-pressed',String(x === b));});
+      filterList();
     });
+    if (search) {
+      search.oninput = filterList;
+      download.onclick = function () {
+        var records = items.filter(function(item){return !item.hidden;}).map(function(item){
+          return $('template[data-fmt="bib"]',item).content.textContent.trim();
+        });
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([records.join('\n\n')+'\n'], {type:'application/x-bibtex'}));
+        link.download = 'Shiwam-Singh.bib'; link.click();
+        setTimeout(function(){ URL.revokeObjectURL(link.href); }, 2000);
+      };
+      filterList();
+    }
   });
 
   /* =========================================================

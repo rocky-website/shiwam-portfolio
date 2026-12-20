@@ -8,17 +8,26 @@
   </div>
   <figure class="journal">
     <div class="window">
-      <img class="ridge active" fetchpriority="high" src="assets/img/ridge-terrace.jpg" alt="Shiwam Singh on a terrace overlooking the Himalaya">
+      <img class="ridge active" fetchpriority="high" src="assets/img/home-portrait.jpg" alt="Shiwam Singh at IIT Roorkee">
       <img class="ridge" data-photo="gallery/photos/himalaya-views-2025/01.jpg" alt="Clouds filling a Himalayan valley" aria-hidden="true">
       <img class="ridge" data-photo="gallery/photos/himalaya-views-2025/02.jpg" alt="Sunlit forested ridges and scattered clouds" aria-hidden="true">
+      <img class="ridge" data-photo="gallery/photos/field-visit-2026-06/01.jpg" alt="Working on the instrument tower" aria-hidden="true">
+      <img class="ridge" data-photo="gallery/photos/egu-2026/01.jpg" alt="Presentation at the EGU General Assembly" aria-hidden="true">
+      <button class="expand-photo" aria-label="Enlarge photograph"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
     <div class="print" aria-hidden="true"><img src="gallery/thumbs/himalaya-views-2025/01.jpg" alt=""></div>
     <figcaption class="slideshow">
-      <div class="plate" aria-live="polite"><strong>01 / 03</strong> <span>In the Himalaya</span></div>
-      <button aria-label="Previous photograph">←</button><button aria-label="Next photograph">→</button>
+      <div class="plate" aria-live="polite"><strong>01 / 05</strong> <span>IIT Roorkee</span></div>
+      <button class="play-slides" aria-label="Play slideshow">▷</button><button aria-label="Previous photograph">←</button><button aria-label="Next photograph">→</button>
     </figcaption>
   </figure>
+  <dialog class="viewer" aria-label="Portfolio photographs">
+    <button aria-label="Close photograph" class="dismiss">×</button>
+    <img alt="">
+    <div><button aria-label="Previous image">←</button><span aria-live="polite"></span><button aria-label="Next image">→</button></div>
+  </dialog>
 </section>
+<nav class="shortcuts" aria-label="Explore this page"><a href="#about-short">Fieldwork</a><a href="#valley-intro">Valley simulation</a><a href="#forecast">Forecast</a><a href="#travel">Conference map</a><a href="#photos">Photos</a><a href="#selected">Papers</a></nav>
 <section class="news" aria-label="Latest news">
   <div class="news-in">
     <p class="news-label"><span class="news-dot" aria-hidden="true"></span>Latest</p>
@@ -67,8 +76,8 @@
           <path d="M-20 394 C80 358 130 400 210 370 S340 316 420 338"/>
           <path d="M-20 60 C80 30 150 80 230 52 S350 10 420 34"/>
         </svg>
-        <div class="me-frame"><img src="assets/img/home-portrait.jpg" width="960" height="1200" alt="Shiwam Singh, smiling, in a white shirt with trees behind him" loading="lazy" decoding="async"></div>
-        <figcaption><span>Research Scholar's Day 2026</span><span>IIT Roorkee</span></figcaption>
+        <div class="me-frame"><img src="gallery/photos/field-visit-2026-06/02.jpg" alt="Fieldwork at the tower" loading="lazy" decoding="async"></div>
+        <figcaption><span>Fieldwork</span><span>June 2026</span></figcaption>
       </figure>
     </div>
     <dl class="figs" aria-label="In numbers">
@@ -117,7 +126,13 @@
   </div>
 </section>
 
-<div class="wrap labtitle"><div class="overline"><i></i>Valley winds</div><h2>A day in a Himalayan valley</h2><p>Watch the air move uphill as the slopes warm. Move the clock past sunset to see the flow reverse.</p></div><section class="hero" id="valley" aria-label="Mountain weather simulation">
+<div class="wrap labtitle" id="valley-intro"><div class="overline"><i></i>Valley winds</div><h2>A day in a Himalayan valley</h2><p>Pick a time or press play to see how the wind changes direction as the slopes warm and cool.</p></div><div class="wrap presets" role="group" aria-label="Choose a valley scene">
+  <button data-time="8">Morning <small>08:00</small></button>
+  <button data-time="13">Afternoon <small>13:00</small></button>
+  <button data-time="18">Evening <small>18:00</small></button>
+  <button data-time="23">Night <small>23:00</small></button>
+</div>
+<section class="hero" id="valley" aria-label="Mountain weather simulation">
   <div class="hero-stage">
   <canvas id="scene" aria-hidden="true"></canvas>
   </div>

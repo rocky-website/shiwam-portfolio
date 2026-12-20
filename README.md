@@ -1,6 +1,6 @@
 # Shiwam Singh | Mountain meteorology
 
-Independent redesign of the original portfolio at commit a0bf9c6. Static site with no runtime dependencies beyond the browser and external forecast APIs. The homepage uses three photographs from the Himalayan archive. White and warm paper are independent of the valley simulation. One INTROMET image loads from the original public archive.
+Independent redesign of the original portfolio at commit a0bf9c6. Static site with no runtime dependencies beyond the browser and external forecast APIs. The homepage opens with the IIT Roorkee portrait and has a five-photo viewer with optional playback. The publication search supports filtered BibTeX exports. White and warm paper are independent of the valley simulation. One INTROMET image loads from the original public archive.
 
 
 

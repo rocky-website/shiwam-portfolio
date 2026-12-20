@@ -115,3 +115,45 @@ html[data-paper=warm]{--bg:#faf6ec;--bg-2:#f1ebdf;--surface:#fffdf8;--ink:#22383
   @keyframes drift-photo{to{transform:translateY(-20px)}}
  }
 }
+
+/* Portrait and field photographs */
+.window .ridge:first-child{object-position:center 5%}
+.window{cursor:zoom-in}
+.expand-photo,.viewer button{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;color:var(--ink);background:var(--bg);cursor:pointer;transition:scale .3s}
+.expand-photo{position:absolute;right:14px;top:14px;box-shadow:0 2px 8px #183c521a}
+.expand-photo:hover,.viewer button:hover{scale:1.09}
+.journal .print{transition:translate .65s var(--ease),rotate .55s var(--ease);animation-fill-mode:backwards}
+.slideshow .play-slides{font:17px var(--sans)}
+.viewer{width:min(1060px,95vw);max-height:95svh;margin:auto;padding:14px;border:0;background:var(--bg);color:var(--ink);border-radius:6px}
+.viewer::backdrop{background:rgba(16,35,48,.66);backdrop-filter:blur(7px)}
+.viewer[open]{animation:arrive .44s var(--ease)}
+.viewer img{display:block;object-fit:contain;width:100%;height:calc(90svh - 92px)}
+.viewer div{display:flex;justify-content:center;align-items:center;gap:20px;font:italic 20px var(--serif);padding-top:10px}
+.viewer button{font:23px Arial;border:1px solid var(--rule)}
+.viewer .dismiss{position:absolute;right:16px;top:16px}
+body:has(.viewer[open]){overflow:hidden}
+.wind-streak{stroke-width:2;stroke-dasharray:40 220;animation:stream 11s linear infinite}
+@keyframes stream{to{stroke-dashoffset:-780}}
+.shortcuts{padding:15px var(--edge);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule)}
+.shortcuts a{font:500 15px var(--sans);text-decoration:none;color:var(--ink-2);padding-block:8px}
+.shortcuts a:after{content:"↓";display:inline-block;margin-left:10px;color:var(--pine);transition:translate .35s var(--ease)}
+.shortcuts a:hover:after{translate:0 4px}
+.presets,.library-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.presets button{padding:12px 18px;border:1px solid var(--rule-2);background:var(--surface);color:var(--ink);border-radius:4px;font:500 15px var(--sans);cursor:pointer;transition:background .3s,transform .3s}
+.presets button:hover{transform:translateY(-2px)}
+.presets button[aria-pressed=true]{background:var(--pine);color:var(--on-pine)}
+.presets small{font-variant-numeric:tabular-nums;margin-left:8px}
+.library-tools{padding-top:10px}
+.library-tools input{background:var(--surface);color:var(--ink);font:16px var(--sans);padding:12px 16px;border:1px solid var(--rule-2);border-radius:4px;flex:1;min-width:min(260px,100%)}
+.library-tools button:disabled{opacity:.5;cursor:default}
+@media(max-width:850px){
+ .shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px}
+ .shortcuts a{font-size:14px}
+ .presets{display:grid;grid-template-columns:1fr 1fr}
+ .presets button{font-size:14px;padding:12px 4px}
+ .slideshow .plate{font-size:15px;flex-wrap:wrap;gap:4px 8px}
+ .slideshow button{width:38px;height:38px}
+ .slideshow{gap:5px}
+}
+@media(max-width:550px){.shortcuts{grid-template-columns:repeat(2,1fr)}.plate strong{display:none}.journal .window{aspect-ratio:1.05}.viewer div{font-size:16px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.viewer[open],.wind-streak{animation:none}.presets button,.shortcuts a:after{transition:none}}
