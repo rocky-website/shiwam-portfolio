@@ -1,6 +1,6 @@
 # Shiwam Singh | Mountain meteorology
 
-Independent redesign of the original portfolio at commit a0bf9c6. Static site with no runtime dependencies beyond the browser and external forecast APIs. The homepage includes a full-resolution photograph from the Himalayan gallery, a portrait, a tower instrument guide, a neutral-profile experiment and a field photo viewer. The publication search supports filtered BibTeX exports. White and warm paper are independent of the valley simulation. One INTROMET image loads from the original public archive.
+Independent redesign of the original portfolio at commit a0bf9c6. Static site with no runtime dependencies beyond the browser and external forecast APIs. The homepage includes an AI-generated Himalayan panorama (1921 × 819, with a 2× upscaled version for larger displays), a portrait, a tower instrument guide, a neutral-profile experiment and a field photo viewer. The publication search supports filtered BibTeX exports. White and warm paper are independent of the valley simulation. One INTROMET image loads from the original public archive.
 
 
 
