@@ -15,10 +15,10 @@
     });
     document.querySelectorAll('.me-frame, .portrait, .band-photo, .pub .cover, .labtitle, .rc, .pubcards li').forEach(el=>observer.observe(el));
   }
-  const hero = document.querySelector('.summit');
+  const hero = document.querySelector('.field-intro');
   if (!hero) return;
   const images = [...hero.querySelectorAll('.ridge')];
-  const titles = ['IIT Roorkee', 'Above the clouds', 'Layered ridges', 'Fieldwork, June 2026', 'EGU, Vienna'];
+  const titles = ['Fieldwork, June 2026', 'Above the clouds', 'Layered ridges', 'Fieldwork, June 2026', 'EGU, Vienna'];
   const plate = hero.querySelector('.plate');
   const viewer = hero.querySelector('dialog');
   const inset = hero.querySelector('.print img');
@@ -94,24 +94,7 @@
     print.style.translate=((e.clientX-bounds.left)/bounds.width-.5)*18+'px '+((e.clientY-bounds.top)/bounds.height-.5)*14+'px';
   });
   frame.onpointerleave=()=>{print.style.translate='0px 0px'};
-  const svg = hero.querySelector('.currents');
-  const group = document.createElementNS(svg.namespaceURI,'g');
-  svg.append(group);
-  for(let i=0;i<16;i++){
-    const line = document.createElementNS(svg.namespaceURI,'path');
-    const y=110+i*9;
-    line.setAttribute('d','M-100 '+y+' C 35 '+(y-100+i*3)+' 160 '+(y+150)+' 410 '+(y+105)+' S 1200 '+(y-170)+' 1560 '+(y-70));
-    group.append(line);
-    if(i%3===0) {
-      const wind=line.cloneNode();
-      wind.setAttribute('class','wind-streak');
-      wind.style.animationDelay=-i*.7+'s';
-      group.append(wind);
-    }
-  }
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting) autoplay(false);
-    group.style.animationPlayState=entry.isIntersecting?'running':'paused';
-    group.querySelectorAll('.wind-streak').forEach(line=>line.style.animationPlayState=group.style.animationPlayState);
   }).observe(hero);
 })();

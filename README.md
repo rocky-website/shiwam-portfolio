@@ -1,6 +1,6 @@
 # Shiwam Singh | Mountain meteorology
 
-Independent redesign of the original portfolio at commit a0bf9c6. Static site with no runtime dependencies beyond the browser and external forecast APIs. The homepage opens with the IIT Roorkee portrait and has a five-photo viewer with optional playback. The publication search supports filtered BibTeX exports. White and warm paper are independent of the valley simulation. One INTROMET image loads from the original public archive.
+Independent redesign of the original portfolio at commit a0bf9c6. Static site with no runtime dependencies beyond the browser and external forecast APIs. The homepage includes an original AI-generated watercolour, a portrait, illustrative wind animation, a tower instrument guide, a neutral-profile experiment and a field photo viewer. The publication search supports filtered BibTeX exports. White and warm paper are independent of the valley simulation. One INTROMET image loads from the original public archive.
 
 
 
