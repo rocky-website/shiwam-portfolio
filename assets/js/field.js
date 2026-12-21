@@ -2,7 +2,7 @@
   const $ = s => document.querySelector(s);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const station=$('#station');
-  for(const el of document.querySelectorAll('.station-marker,.visit-tower')){
+  for(const el of document.querySelectorAll('.visit-tower[href="#station"]')){
     el.onclick=e=>{e.preventDefault();station.showModal()};
   }
   station.querySelector('button').onclick=()=>station.close();
@@ -10,9 +10,9 @@
   const sensor=$('.sensor');
   const notes=[
     [sensor.querySelector('h3').textContent,sensor.querySelector('p').textContent],
-    ['Wind and water vapour','The integrated sonic anemometer and gas analyser measure wind, water vapour and carbon dioxide together. This lets us estimate how much moisture the air carries away from the surface.'],
-    ['Wind, temperature and humidity','Comparing the readings here and at 8 m tells us how wind and temperature change with height. Those differences help us test the relationships used in weather models.'],
-    ['Lower wind measurements','This is the lowest of the three wind levels. The nearby trees and the slope have a strong influence here. We compare the wind at this level with the measurements higher up.']
+    ['Wind and water vapour','The IRGASON measures the three components of wind, sonic temperature, water vapour and carbon dioxide concentrations.'],
+    ['Wind, temperature and humidity','We measure wind speed, wind direction, air temperature and relative humidity at 16 m and compare these observations with those at 8 m.'],
+    ['Wind measurements at 8 m','The WindSonic at 8 m provides the lowest level of wind observations for the vertical profile.']
   ];
   const levels=station.querySelectorAll('[aria-pressed]');
   levels.forEach((b,i)=>b.onclick=()=>{
@@ -21,48 +21,14 @@
     sensor.querySelector('p').textContent=notes[i][1];
     if(!reduce.matches)sensor.animate([{opacity:.2,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:320});
   });
-  // Decorative flow follows the painted ridges. No measured data are used.
-  const canvas=$('.panorama canvas'),ctx=canvas.getContext('2d'),toggle=$('.air-switch');
-  let enabled=!reduce.matches,onscreen=true,raf=0,last=0,elapsed=0,aim=0,bend=0;
-  const seeds=Array.from({length:128},(_,i)=>[Math.random(),Math.random(),.022+Math.random()*.045,.009+Math.random()*.028]);
-  function resize(){
-    const r=canvas.getBoundingClientRect(),scale=Math.min(devicePixelRatio,1.6);
-    canvas.width=Math.round(r.width*scale);canvas.height=Math.round(r.height*scale);
-    ctx.setTransform(canvas.width/1000,0,0,canvas.height/480,0,0);
-  }
-  new ResizeObserver(resize).observe(canvas);
-  function y(x,h){
-    return 405-0.24*x+h*156+Math.sin(x*.016+h*4)*17+Math.sin(x*.035+h*3)*7+bend*Math.sin(x*.01);
-  }
-  function draw(now){
-    if(!enabled||!onscreen||document.hidden){raf=0;return}
-    if(now-last<22){raf=requestAnimationFrame(draw);return}
-    elapsed+=Math.min(50,now-last)/1000;last=now;
-    bend+=(aim-bend)*.045;
-    ctx.clearRect(0,0,1000,480);ctx.lineCap='round';ctx.lineWidth=1.1;
-    for(const [phase,h,speed,len] of seeds){
-      const t=(phase+elapsed*speed)%1;
-      const x=245+t*815;
-      ctx.globalAlpha=Math.sin(t*Math.PI)*.75;
-      ctx.strokeStyle='white';
-      ctx.beginPath();ctx.moveTo(x,y(x,h));
-      for(let i=1;i<=4;i++){const xx=x-len*i*240;ctx.lineTo(xx,y(xx,h))}
-      ctx.stroke();
-    }
-    raf=requestAnimationFrame(draw);
-  }
-  function run(){
-    toggle.setAttribute('aria-pressed',String(enabled));
-    toggle.querySelector('span').textContent=enabled?'Pause wind':'Show wind';
-    if(enabled&&onscreen&&!document.hidden&&!raf)raf=requestAnimationFrame(draw);
-    if(!enabled)ctx.clearRect(0,0,1000,480);
-  }
-  toggle.onclick=()=>{enabled=!enabled;run()};
-  $('.landscape').onpointermove=e=>{aim=(e.clientY/innerHeight-.5)*35};
-  reduce.onchange=()=>{enabled=!reduce.matches;run()};
-  document.addEventListener('visibilitychange',run);
-  new IntersectionObserver(([e])=>{onscreen=e.isIntersecting;run()}).observe(canvas);
-  run();
+  const photo=$('.valley-photo a'), large=$('#full-valley');
+  photo.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!large.showModal)return;
+    e.preventDefault();
+    large.querySelector('img').src=photo.href;
+    large.showModal();
+  };
+  large.onclick=()=>large.close();
 
   // Neutral logarithmic profile with a fixed upper boundary.
   const slider=$('#roughness'),profile=$('.profile'),result=$('#wind-result');

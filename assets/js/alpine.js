@@ -18,7 +18,7 @@
   const hero = document.querySelector('.field-intro');
   if (!hero) return;
   const images = [...hero.querySelectorAll('.ridge')];
-  const titles = ['Fieldwork, June 2026', 'Above the clouds', 'Layered ridges', 'Fieldwork, June 2026', 'EGU, Vienna'];
+  const titles = ['Fieldwork, June 2026', 'Cloud cover over the valleys, Uttarakhand', 'Central Himalaya, Uttarakhand, 2025', 'Fieldwork, June 2026', 'EGU, Vienna'];
   const plate = hero.querySelector('.plate');
   const viewer = hero.querySelector('dialog');
   const inset = hero.querySelector('.print img');

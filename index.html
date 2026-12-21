@@ -31,10 +31,10 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
 </script>
 <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=bceea2a0">
-<link rel="stylesheet" href="assets/css/alpine.css?v=bceea2a0">
-<link rel="stylesheet" href="assets/css/field.css?v=bceea2a0">
-<script defer src="assets/js/alpine.js?v=bceea2a0"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=05e71fa4">
+<link rel="stylesheet" href="assets/css/alpine.css?v=05e71fa4">
+<link rel="stylesheet" href="assets/css/field.css?v=05e71fa4">
+<script defer src="assets/js/alpine.js?v=05e71fa4"></script>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Shiwam Singh","jobTitle":"PhD researcher, atmospheric science","affiliation":{"@type":"Organization","name":"Indian Institute of Technology Roorkee","department":"Centre of Excellence in Disaster Mitigation and Management"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Hyderabad"}],"knowsAbout":["Boundary layer meteorology","Surface layer parameterization","Monin-Obukhov similarity theory","Eddy covariance","WRF model","Numerical weather prediction","Mountain meteorology"],"url":"https://rocky-website.github.io/shiwam-portfolio/","image":"https://rocky-website.github.io/shiwam-portfolio/assets/img/home-portrait.jpg","sameAs":["https://scholar.google.co.in/citations?user=D6hiOkkAAAAJ&hl=en","https://www.researchgate.net/profile/Shiwam-Singh-2","https://www.linkedin.com/in/shiwam-singh-ab1392219"]}
@@ -91,24 +91,18 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
 
 <main id="main">
 <section class="landscape" aria-label="Introduction">
-  <div class="panorama">
-    <img src="assets/img/garhwal.webp" alt="" width="1921" height="819" fetchpriority="high">
-    <canvas aria-hidden="true"></canvas>
-    <button class="station-marker" aria-haspopup="dialog" aria-label="Explore the Ranichauri field tower">
-      <svg viewBox="0 0 70 145" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.4">
-      <path d="M28 144L32 19H39L43 144M34 20V3M31 28H15V20M40 55H57V48M30 90H14V84M31 112H52V105M11 20h8m34 28h8M10 84h8m30 21h8"/>
-      <path d="M32 19L40 34 31 49 40 64 30 79 42 94 29 109 42 124 28 144M39 19L32 34 40 49 31 64 41 79 30 94 42 109 29 124 43 144M32 36L3 143M39 36L68 143" stroke-width=".8"/></g>
-      <circle cx="34" cy="4" r="3" fill="#bb4d2d"/></svg>
-      <span><i>+</i> Ranichauri</span>
-    </button>
-    <button class="air-switch" aria-pressed="true" title="Illustrative wind paths">
-      <svg width="22" height="20" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M1 12h21a3 3 0 1 0-3-3M5 16h11a3 3 0 1 1-3 3"/></svg><span>Pause wind</span>
-    </button>
-  </div>
+  <figure class="valley-photo">
+    <a href="gallery/photos/himalaya-views-2025/02.jpg" aria-label="View the full photograph of the Central Himalaya">
+      <img src="gallery/photos/himalaya-views-2025/02.jpg" alt="Forested slopes and low clouds over the valleys in Uttarakhand" width="2000" height="1462" fetchpriority="high">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg>
+    </a>
+    <figcaption>Central Himalaya, Uttarakhand &nbsp; · &nbsp; 2025</figcaption>
+  </figure>
+  <dialog id="full-valley" aria-label="Central Himalaya, Uttarakhand"><button aria-label="Close photograph">×</button><img alt="Central Himalaya, Uttarakhand, 2025"></dialog>
   <div class="author">
-    <a class="identity" href="about.html"><img src="assets/img/home-portrait.jpg" width="82" height="82" alt="Shiwam Singh"><span>PhD Researcher<br><b>IIT Roorkee</b></span></a>
+    <a class="identity" href="about.html"><img src="assets/img/home-portrait.jpg" width="82" height="82" alt="Shiwam Singh"><span>PhD Scholar<br><b>IIT Roorkee</b></span></a>
     <h1>Shiwam <em>Singh</em></h1>
-    <p>I study how air moves over the Himalaya, from the gusts we measure on a mountain ridge to the winds we predict with weather models.</p>
+    <p>My PhD work focuses on the representation of surface layer processes over mountainous terrain in the Weather Research and Forecasting (WRF) model.</p>
     <div class="routes"><a href="research.html">My research <span>↗</span></a><a href="publications.html">Publications <span>↗</span></a></div>
   </div>
 </section>
@@ -117,14 +111,14 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
   <div class="station-inner">
     <div class="station-photo"><img src="gallery/photos/field-visit-2026-06/01.jpg" loading="lazy" alt="Instrument work at the tower"><span>Field visit · June 2026</span></div>
     <div class="station-text">
-      <div class="overline">Central Himalaya</div><h2 id="tower-title">Ranichauri</h2>
-      <p>Our 30 m tower lets us measure the wind at several heights above the same slope. Pick a height to see what we record.</p>
+      <div class="overline">Central Himalaya</div><h2 id="tower-title">Micrometeorological tower</h2>
+      <p>We measure wind speed and direction at 8, 16 and 27 m on a 30 m tower in the Central Himalaya.</p>
       <div class="level-buttons" role="group" aria-label="Instrument height">
         <button aria-pressed="true">27 m</button><button aria-pressed="false">20 m</button><button aria-pressed="false">16 m</button><button aria-pressed="false">8 m</button>
       </div>
-      <div class="sensor" aria-live="polite"><h3>Three-dimensional sonic anemometer</h3><p>At 20 readings a second, we can track small gusts and measure how much heat and momentum they carry.</p></div>
-      <a href="research.html#tower">How I process these measurements ↗</a>
-      <small>The landscape and wind paths are illustrative. The photograph is from fieldwork.</small>
+      <div class="sensor" aria-live="polite"><h3>Three-dimensional sonic anemometer</h3><p>I use the three wind components and sonic temperature recorded at 20 Hz to estimate momentum and sensible heat fluxes.</p></div>
+      <a href="research.html#tower">Eddy covariance data processing ↗</a>
+      
     </div>
   </div>
 </dialog>
@@ -165,9 +159,9 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
 <section class="sec" id="about-short">
   <div class="wrap">
     <div class="intro field-intro">
-      <div class="intro-text"><div class="overline">Field notes</div>
-      <p class="statement">What happens to the wind when it meets a forested slope? That question is at the centre of my PhD.</p>
-      <p class="statement-b">At Ranichauri, a sonic anemometer records the wind 20 times a second. I compare those measurements with simulations from the Weather Research and Forecasting (WRF) model. When the two disagree, I look at how the model accounts for the effects of trees, slopes and surface heating.</p><a class="visit-tower" href="#station">Explore the instruments ↗</a> <a class="visit-tower" href="#wind-study">Try the wind model ↓</a>
+      <div class="intro-text"><div class="overline">Field observations</div>
+      <p class="statement">I use turbulence observations from a 30 m tower in the Central Himalaya to evaluate the surface layer schemes in WRF.</p>
+      <p class="statement-b">I compare the simulated near-surface wind speed, air temperature and sensible heat flux with observations under stable and unstable atmospheric conditions.</p><a class="visit-tower" href="#station">Tower instruments ↗</a> <a class="visit-tower" href="#wind-study">Wind profile ↓</a>
       </div>
   <figure class="journal">
     <div class="window">
@@ -206,7 +200,7 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
           <path d="M18 74 C70 72 120 69 160 66 S200 62 210 61" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".55"/>
         </svg>
         <h3>Surface layer parameterization</h3>
-        <p>Monin-Obukhov similarity theory supplies the fluxes in almost every operational model. I compare stability functions against measured fluxes, especially at night when the air is stably stratified.</p>
+        <p>I evaluate the stability functions used in WRF for the estimation of surface fluxes over mountainous terrain.</p>
         <a href="research.html#explorer">Try the stability function explorer</a>
       </div>
       <div class="thread">
@@ -217,7 +211,7 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
           <g data-trace="50 50 165 26"></g><path class="static-trace" d="M50 50 l5 -14 l4 22 l5 -30 l4 26 l5 -12 l4 18 l5 -24 l4 14 l5 -8 l4 20 l5 -28 l4 22 l5 -10 l4 12 l5 -20 l4 16 l5 -6 l4 10 l5 -18 l4 22 l5 -14 l4 6 l5 -12 l4 18 l5 -22 l4 14 l5 -4 l4 8 l5 -16 l4 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
         </svg>
         <h3>Turbulence measurements</h3>
-        <p>Sonic anemometers on a mountain flux tower sample the wind 20 times a second. From those records I compute the turbulent fluxes, after despiking, rotation and quality control.</p>
+        <p>I process high-frequency sonic anemometer data using the eddy covariance method to estimate sensible heat and momentum fluxes.</p>
         <a href="research.html#tower">How the measurements work</a>
       </div>
       <div class="thread">
@@ -229,7 +223,7 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
           <rect x="104" y="40" width="34" height="26" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.6"/>
         </svg>
         <h3>High-resolution modelling</h3>
-        <p>I run WRF at kilometre scale over Uttarakhand and the Northwest Himalaya, change surface layer code at source level, and test the results against stations and reanalysis.</p>
+        <p>I carry out high-resolution WRF simulations over the Northwest Himalaya and evaluate the model using station observations and reanalysis data.</p>
         <a href="research.html#modelling">Modelling work</a>
       </div>
     </div>
@@ -279,8 +273,8 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
   <div class="wrap experiment">
     <div>
       <div class="overline">Try the model</div>
-      <h2>Same wind aloft.<br>What changes below?</h2>
-      <p>Hold the wind at 8 m/s at 50 m. Move the slider to change the surface roughness and watch the wind at 10 m respond.</p>
+      <h2>Effect of surface roughness on wind speed</h2>
+      <p>Wind speed at 50 m is fixed at 8 m/s. Vary the aerodynamic roughness length to see the corresponding change in wind speed at 10 m.</p>
       <label for="roughness">Roughness length <output for="roughness" id="rough-value">0.10 m</output></label>
       <input type="range" id="roughness" min="0" max="100" value="50" step="1" aria-describedby="rough-note">
       <div class="range-label"><span>Smoother</span><span>Rougher</span></div>
@@ -298,7 +292,7 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
     </figure>
   </div>
 </section>
-<div class="wrap labtitle" id="valley-intro"><div class="overline"><i></i>Valley winds</div><h2>A day in a Himalayan valley</h2><p>Pick a time or press play to see how the wind changes direction as the slopes warm and cool.</p></div><div class="wrap presets" role="group" aria-label="Choose a valley scene">
+<div class="wrap labtitle" id="valley-intro"><div class="overline"><i></i>Valley winds</div><h2>Diurnal variation in slope winds</h2><p>The animation shows the change from upslope winds during the day to downslope winds at night.</p></div><div class="wrap presets" role="group" aria-label="Choose a valley scene">
   <button data-time="8">Morning <small>08:00</small></button>
   <button data-time="13">Afternoon <small>13:00</small></button>
   <button data-time="18">Evening <small>18:00</small></button>
@@ -367,7 +361,7 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
   <div class="wrap ml">
     <div class="side">Collaboration</div>
     <div>
-      <p class="statement">Working with tower data or running WRF over mountains? I’d love to compare notes.</p>
+      <p class="statement">You can write to me at shiwam_s@dm.iitr.ac.in for any queries regarding my work.</p>
       <div class="btns" style="margin-top:26px">
         <a class="btn" href="contact.html">Contact me</a>
         <button class="btn ghost" type="button" data-copy="shiwam_s@dm.iitr.ac.in" data-copied="Email address copied">Copy email address</button>
@@ -411,12 +405,12 @@ try{if(localStorage.getItem('reading-paper')==='warm')r.dataset.paper='warm'}cat
   </div>
 </div>
 
-<script src="assets/js/search-index.js?v=bceea2a0" defer></script>
-<script src="assets/js/site.js?v=bceea2a0" defer></script>
-<script src="assets/js/field.js?v=bceea2a0" defer></script>
-<script src="assets/js/hero.js?v=bceea2a0" defer></script>
-<script src="assets/js/forecast.js?v=bceea2a0" defer></script>
-<script src="assets/js/world-data.js?v=bceea2a0" defer></script>
-<script src="assets/js/map.js?v=bceea2a0" defer></script>
+<script src="assets/js/search-index.js?v=05e71fa4" defer></script>
+<script src="assets/js/site.js?v=05e71fa4" defer></script>
+<script src="assets/js/field.js?v=05e71fa4" defer></script>
+<script src="assets/js/hero.js?v=05e71fa4" defer></script>
+<script src="assets/js/forecast.js?v=05e71fa4" defer></script>
+<script src="assets/js/world-data.js?v=05e71fa4" defer></script>
+<script src="assets/js/map.js?v=05e71fa4" defer></script>
 </body>
 </html>
