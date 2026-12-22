@@ -62,3 +62,59 @@
   }
   slider.addEventListener('input',update);update();
 })();
+
+(() => {
+  const root=document.querySelector('.landscape');
+  const tabs=root.querySelector('.chapter-tabs');
+  const buttons=[...tabs.children], panels=[...root.querySelectorAll('.chapter')];
+  const anchor=root.querySelector('.valley-photo a');
+  const original=anchor.querySelector('img');
+  const dialog=root.querySelector('dialog');
+  const slides=[
+    [anchor.getAttribute('href'),original.alt],
+    ['gallery/photos/field-visit-2026-06/01.jpg','Checking the data logger at the tower in June 2026'],
+    ['gallery/photos/tropmet-2026/01.jpg','My lightning talk at TROPMET 2026, Noida']
+  ];
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let active=0, ticket=0;
+  async function select(i){
+    const request=++ticket;
+    if(i===active) return;
+    const [url,label]=slides[i];
+    const next=i?new Image():original;
+    if(i){next.src=url;next.alt=label}
+    try {await next.decode()} catch {return}
+    if(ticket!==request)return;
+    active=i;
+    root.classList.toggle('has-photo',i!==0);
+    anchor.querySelector('img').replaceWith(next);
+    anchor.href=url;
+    anchor.setAttribute('aria-label',i?'Enlarge photograph':'Enlarge the Himalayan panorama');
+    dialog.setAttribute('aria-label',label);
+    dialog.querySelector('img').alt=label;
+    panels.forEach((el,n)=>{
+      el.hidden=n!==i;
+      buttons[n].setAttribute('aria-pressed',String(i===n));
+    });
+    if(!motion.matches){
+      panels[i].animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:440,easing:'ease-out'});
+      next.animate([{opacity:.3,scale:1.025},{opacity:1,scale:1}],{duration:600,easing:'ease-out'});
+    }
+  }
+  tabs.hidden=false;
+  buttons.forEach((btn,i)=>btn.onclick=()=>select(i));
+  tabs.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const n=(buttons.indexOf(e.target)+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length;
+    buttons[n].focus();select(n);
+  };
+  let touch;
+  anchor.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+  anchor.addEventListener('touchend',e=>{
+    if(!touch)return;
+    const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+    touch=null;
+    if(Math.abs(dx)>55 && Math.abs(dx)>2*Math.abs(dy)) select((active+(dx<0?1:2))%3);
+  },{passive:true});
+})();

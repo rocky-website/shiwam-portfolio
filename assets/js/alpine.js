@@ -18,10 +18,23 @@
   const hero = document.querySelector('.field-intro');
   if (!hero) return;
   const images = [...hero.querySelectorAll('.ridge')];
-  const titles = ['Fieldwork, June 2026', 'Cloud cover over the valleys, Uttarakhand', 'Central Himalaya, Uttarakhand, 2025', 'Fieldwork, June 2026', 'EGU, Vienna'];
+  const titles = ['Checking the data logger, June 2026', 'Low clouds over the valleys, Uttarakhand', 'Central Himalaya, 2025', 'Visit to DKRZ, Hamburg, 2025', 'Lightning talk at TROPMET, Noida, 2026'];
   const plate = hero.querySelector('.plate');
   const viewer = hero.querySelector('dialog');
-  const inset = hero.querySelector('.print img');
+  const strip=hero.querySelector('.frame-list');
+  const picks=images.map((img,i)=>{
+    const button=document.createElement('button');
+    button.setAttribute('aria-label',titles[i]);
+    button.setAttribute('aria-pressed',String(i===0));
+    const thumb=new Image();
+    thumb.loading='lazy';
+    thumb.alt='';
+    thumb.src=(img.dataset.photo||img.src).replace('gallery/photos/','gallery/thumbs/');
+    button.append(thumb);
+    strip.append(button);
+    button.onclick=()=>move(i-desired);
+    return button;
+  });
   const play = hero.querySelector('.play-slides');
   const frame = hero.querySelector('.window');
   let index = 0, request = 0, desired = 0, timer;
@@ -35,6 +48,7 @@
     clearInterval(timer); timer = null;
     play.textContent = on ? 'Ⅱ' : '▷';
     play.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow');
+    frame.classList.toggle('playing',on&&!motion.matches);
     if (on) timer=setInterval(()=>show(1),5500);
   }
   play.onclick = () => autoplay(!timer);
@@ -54,13 +68,11 @@
       item.classList.toggle('active',i===index);
       item.setAttribute('aria-hidden',String(i!==index));
     });
-    const following=images[(index+1)%images.length];
-    inset.src=(following.dataset.photo || following.src).replace('gallery/photos/','gallery/thumbs/');
-    plate.firstElementChild.textContent='0'+(index+1)+' / 05';
+    picks.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+    plate.firstElementChild.textContent=String(index+1).padStart(2,'0')+' / '+String(images.length).padStart(2,'0');
     plate.lastElementChild.textContent=titles[index];
     if (viewer.open) paint();
     if (!motion.matches) {
-      inset.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:680,easing});
       plate.animate([{transform:'translateY(7px)',opacity:.2},{transform:'none',opacity:1}],{duration:470,easing});
       if (viewer.open) viewer.querySelector('img').animate([{opacity:.3,translate:step*18+'px'},{opacity:1,translate:'0px'}],{duration:450,easing});
     }
@@ -86,14 +98,6 @@
       start=null;
     });
   }
-  // A slight shift of the inset, independent of page scrolling.
-  const print=hero.querySelector('.print');
-  frame.addEventListener('pointermove',e=>{
-    if (motion.matches || e.pointerType!=='mouse') return;
-    const bounds=frame.getBoundingClientRect();
-    print.style.translate=((e.clientX-bounds.left)/bounds.width-.5)*18+'px '+((e.clientY-bounds.top)/bounds.height-.5)*14+'px';
-  });
-  frame.onpointerleave=()=>{print.style.translate='0px 0px'};
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting) autoplay(false);
   }).observe(hero);

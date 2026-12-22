@@ -5,12 +5,29 @@
       <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg>
     </a>
   </figure>
-  <dialog id="full-valley" aria-label="Himalayan panorama"><button aria-label="Close panorama">×</button><img alt="Himalayan landscape illustration"></dialog>
+  <dialog id="full-valley" aria-label="Himalayan panorama"><button aria-label="Close image">×</button><img alt="Himalayan landscape illustration"></dialog>
   <div class="author">
     <a class="identity" href="about.html"><img src="assets/img/home-portrait.jpg" width="82" height="82" alt="Shiwam Singh"><span>PhD Scholar<br><b>IIT Roorkee</b></span></a>
+    <div class="chapters" aria-live="polite">
+    <div class="chapter">
     <h1>Shiwam <em>Singh</em></h1>
     <p>My PhD work focuses on the representation of surface layer processes over mountainous terrain in the Weather Research and Forecasting (WRF) model.</p>
     <div class="routes"><a href="research.html">My research <span>↗</span></a><a href="publications.html">Publications <span>↗</span></a></div>
+    </div>
+    <div class="chapter" hidden>
+      <h2>Field <em>observations</em></h2>
+      <p>During our field visit in June 2026, we checked the data recorded at the 30 m micrometeorological tower in the Central Himalaya.</p>
+      <div class="routes"><a href="research.html#tower">Measurements <span>↗</span></a><a href="gallery.html#field-visit-2026-06">Field photos <span>↗</span></a></div>
+    </div>
+    <div class="chapter" hidden>
+      <h2>TROPMET <em>2026</em></h2>
+      <p>I presented my work on the evaluation of surface layer parameterizations over mountainous terrain at NCMRWF, Noida, in November 2026.</p>
+      <div class="routes"><a href="talks.html#tropmet26">Presentation <span>↗</span></a><a href="gallery.html#tropmet-2026">Photos <span>↗</span></a></div>
+    </div>
+    </div>
+    <div class="chapter-tabs" role="group" aria-label="Homepage slides" hidden>
+      <button aria-pressed="true">Profile</button><button aria-pressed="false">Fieldwork</button><button aria-pressed="false">Talks</button>
+    </div>
   </div>
 </section>
 <dialog id="station" aria-labelledby="tower-title">
@@ -63,6 +80,9 @@
   </div>
 </section>
 
+<nav class="section-index" aria-label="On this page"><div class="wrap">
+<a href="#about-short">Observations</a><a href="#selected">Papers</a><a href="#wind-study">Wind profile</a><a href="#valley-intro">Valley winds</a><a href="#forecast">Forecast</a><a href="#travel">Talks</a><a href="#photos">Photos</a>
+</div></nav>
 <section class="sec" id="about-short">
   <div class="wrap">
     <div class="intro field-intro">
@@ -72,21 +92,21 @@
       </div>
   <figure class="journal">
     <div class="window">
-      <img class="ridge active" fetchpriority="high" src="gallery/photos/field-visit-2026-06/02.jpg" alt="Fieldwork at the tower">
+      <img class="ridge active" loading="lazy" src="gallery/photos/field-visit-2026-06/01.jpg" alt="Checking the data logger at the tower">
       <img class="ridge" data-photo="gallery/photos/himalaya-views-2025/01.jpg" alt="Clouds filling a Himalayan valley" aria-hidden="true">
       <img class="ridge" data-photo="gallery/photos/himalaya-views-2025/02.jpg" alt="Sunlit forested ridges and scattered clouds" aria-hidden="true">
-      <img class="ridge" data-photo="gallery/photos/field-visit-2026-06/01.jpg" alt="Working on the instrument tower" aria-hidden="true">
-      <img class="ridge" data-photo="gallery/photos/egu-2026/01.jpg" alt="Presentation at the EGU General Assembly" aria-hidden="true">
+      <img class="ridge" data-photo="gallery/photos/hpc4climate-2025/10.jpg" alt="Visit to the Levante supercomputer in Hamburg" aria-hidden="true">
+      <img class="ridge" data-photo="gallery/photos/tropmet-2026/01.jpg" alt="Lightning talk at TROPMET 2026" aria-hidden="true">
       <button class="expand-photo" aria-label="Enlarge photograph"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
-    <div class="print" aria-hidden="true"><img src="gallery/thumbs/himalaya-views-2025/01.jpg" alt=""></div>
+    <div class="frame-list" role="group" aria-label="Choose a photograph"></div>
     <figcaption class="slideshow">
-      <div class="plate" aria-live="polite"><strong>01 / 05</strong> <span>Fieldwork, June 2026</span></div>
+      <div class="plate" aria-live="polite"><strong>01 / 05</strong> <span>Checking the data logger, June 2026</span></div>
       <button class="play-slides" aria-label="Play slideshow">▷</button><button aria-label="Previous photograph">←</button><button aria-label="Next photograph">→</button>
     </figcaption>
   </figure>
   <dialog class="viewer" aria-label="Portfolio photographs">
-    <button aria-label="Close panorama" class="dismiss">×</button>
+    <button aria-label="Close photograph" class="dismiss">×</button>
     <img alt="">
     <div><button aria-label="Previous image">←</button><span aria-live="polite"></span><button aria-label="Next image">→</button></div>
   </dialog>
@@ -268,7 +288,7 @@
   <div class="wrap ml">
     <div class="side">Collaboration</div>
     <div>
-      <p class="statement">You can write to me at shiwam_s@dm.iitr.ac.in for any queries regarding my work.</p>
+      <p class="statement"><a href="mailto:shiwam_s@dm.iitr.ac.in">shiwam_s@dm.iitr.ac.in</a></p>
       <div class="btns" style="margin-top:26px">
         <a class="btn" href="contact.html">Contact me</a>
         <button class="btn ghost" type="button" data-copy="shiwam_s@dm.iitr.ac.in" data-copied="Email address copied">Copy email address</button>
